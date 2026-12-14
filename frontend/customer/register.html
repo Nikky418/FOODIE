@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f26a1b">
+  <title>Create account | Foodie</title>
+<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
+  <link rel="stylesheet" href="/foodie-theme.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="fd-body cx-body">
+    <div class="cx"><aside class="cx-art" aria-hidden="false">
+    <a class="fd-brand" href="/"><img class="fd-logo" src="/foodie-logo.svg" alt="" width="38" height="38">foodie</a>
+    <div class="cx-food"><span>🍔</span><span>🍕</span><span>🍜</span><span>🍛</span><span>🥗</span><span>🍰</span></div>
+    <div class="cx-copy"><small>FOR HUNGRY CUSTOMERS</small><h2>Take a chill,<br><em>take a bite.</em></h2><p>Fresh food from kitchens near you, at your door in minutes.</p></div>
+  </aside>
+  <main class="cx-form">
+    <section class="fd-auth-card">
+      <h1>Create your <em>account</em></h1>
+      <p class="sub">Order from kitchens near you in a few taps.</p>
+      <div class="fd-alert" id="message" role="alert" hidden></div>
+      <form id="register-form">
+        <div class="fd-field">
+          <label for="name">Full name *</label>
+          <input class="fd-input" id="name" name="name" type="text" required autocomplete="name" placeholder="Your full name">
+        </div>
+        <div class="fd-field">
+          <label for="email">Email *</label>
+          <input class="fd-input" id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="fd-field">
+          <label for="phone">Mobile number</label>
+          <input class="fd-input" id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile (optional)">
+        </div>
+        <div class="fd-field">
+          <label for="city" style="display:flex;justify-content:space-between">City <button type="button" class="fd-geo-btn" id="geoCity">📍 Use my location</button></label>
+          <input class="fd-input" id="city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Visakhapatnam">
+          <div class="fd-hint" id="geoStatus"></div>
+        </div>
+        <div class="fd-field">
+          <label for="password">Password *</label>
+          <div class="fd-pw"><input class="fd-input" id="password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" data-eye="password">Show</button></div>
+        </div>
+        <button class="fd-btn block" type="submit">Create account</button>
+      </form>
+      <p class="fd-auth-foot">Already have an account? <a id="signin" href="login.html">Log in</a></p>
+    </section>
+  <a class="cx-back" href="/customer/">← Continue browsing</a></main></div>
+  <script src="/foodie-shared.js"></script>
+  <script src="/foodie-location.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

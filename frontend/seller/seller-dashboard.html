@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODIE - Seller Portal</title>
+<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
+<link rel="stylesheet" href="seller-dashboard.css?v=photo-resize">
+<link rel="stylesheet" href="/panel-notifications.css">
+<link rel="stylesheet" href="/panel-support.css">
+<link rel="stylesheet" href="/foodie-theme.css">
+<style>.fd-loc{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35)}#locChip{display:inline-flex;margin-right:12px}@media(max-width:700px){#locChip .fd-loc{max-width:130px}}</style>
+</head>
+<body class="seller-shell">
+
+<aside class="sidebar">
+  <div class="side-brand">
+    <img class="brand-icon fd-logo" src="/foodie-logo.svg" alt="">
+    <div>
+      <strong>FOODIE</strong>
+      <small>Seller Portal</small>
+    </div>
+  </div>
+
+  <div class="side-profile">
+    <div class="profile-avatar" id="sideAvatar">S</div>
+    <div>
+      <strong id="sideName">Seller</strong>
+      <small>Restaurant Owner</small>
+    </div>
+  </div>
+
+  <div class="nav-label">MAIN MENU</div>
+  <nav class="side-nav">
+    <button class="nav-link active" data-view="dashboard"><span>📊</span> Dashboard</button>
+    <button class="nav-link" data-view="restaurant"><span>🏪</span> Restaurant Profile</button>
+    <button class="nav-link" data-view="menu"><span>🍽️</span> Menu Management</button>
+    <button class="nav-link" data-view="orders"><span>📦</span> Orders <b id="oCount">0</b></button>
+    <button class="nav-link" data-view="offers"><span>%</span> Offers & Discounts</button>
+    <button class="nav-link" data-view="reviews"><span>⭐</span> Customer Reviews</button>
+    <button class="nav-link" data-view="notifications"><span>🔔</span> Notifications</button>
+    <button class="nav-link" data-view="support"><span>🎧</span> Help & Support <b id="supportBadge" hidden>0</b></button>
+  </nav>
+
+  <div class="nav-label account-label">ACCOUNT</div>
+  <nav class="side-nav">
+    <button class="nav-link" data-view="profile"><span>👤</span> My Profile</button>
+    <button class="nav-link" id="logout"><span>🚪</span> Logout</button>
+  </nav>
+
+  <div class="side-footer">FOODIE Seller Portal<br><small>Manage your restaurant</small></div>
+</aside>
+
+<main class="main-area">
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="pageTitle">Dashboard Overview</div>
+      <div class="topbar-subtitle" id="pageSubtitle">Monitor your restaurant performance.</div>
+    </div>
+    <div class="topbar-user">
+      <span id="locChip"></span>
+      <span class="top-user-name" id="who">Seller</span>
+      <span class="top-avatar" id="topAvatar">S</span>
+    </div>
+  </header>
+
+  <div class="page-content">
+
+    <div id="banner" class="registration-banner" hidden></div>
+
+    <!-- Dashboard -->
+    <section class="page-view" id="view-dashboard">
+      <section class="welcome-banner">
+        <div>
+          <span class="eyebrow">SELLER DASHBOARD</span>
+          <h1>Welcome Back, <span id="welcomeName">Seller</span>! 👋</h1>
+          <p>Here's what's happening with your restaurant today.</p>
+          <strong class="welcome-restaurant" id="welcomeRestaurant">Your Restaurant</strong>
+        </div>
+        <div class="welcome-art">🍽️</div>
+      </section>
+
+      <section id="availability" class="availability-card" hidden>
+        <div>
+          <span class="section-kicker">RESTAURANT STATUS</span>
+          <h3>Restaurant Availability</h3>
+          <p id="availabilityText">Loading restaurant status...</p>
+        </div>
+        <button id="availabilityBtn" class="primary-btn" type="button">Loading...</button>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <h2>Business Overview</h2>
+          <p>Your restaurant activity at a glance.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon orange">📦</div>
+          <span>Total Orders</span>
+          <strong id="statTotalOrders"> </strong>
+          <small>All-time orders</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon purple">🛍️</div>
+          <span>Today's Orders</span>
+          <strong id="statTodayOrders"> </strong>
+          <small>Orders received today</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">💰</div>
+          <span>Total Revenue</span>
+          <strong id="statRevenue"> </strong>
+          <small>Based on available order data</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">⏳</div>
+          <span>Pending Orders</span>
+          <strong id="statPendingOrders"> </strong>
+          <small>Awaiting action</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon pink">🍴</div>
+          <span>Active Menu Items</span>
+          <strong id="statMenuItems"> </strong>
+          <small>Available dishes</small>
+        </article>
+      </div>
+
+      <section class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Recent Orders</h2>
+            <p>Keep track of your latest customer orders.</p>
+          </div>
+          <button class="text-btn" data-view="orders">View All →</button>
+        </div>
+        <div class="table-wrap">
+          <div class="recent-table-head">
+            <span>Order ID</span>
+            <span>Customer</span>
+            <span>Amount</span>
+            <span>Order Status</span>
+            <span>Date</span>
+          </div>
+          <div id="recentOrders">
+            <div class="empty-state">Your recent orders will appear here.</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+
+    <!-- Restaurant Profile -->
+    <section class="page-view" id="view-restaurant" hidden>
+      <section class="content-card">
+        <h2>Restaurant Information</h2>
+        <p class="card-description">
+          View and update your restaurant details.
+        </p>
+
+        <form id="restaurantProfileForm" class="dish-form">
+
+          <label>
+            Restaurant Name *
+            <input
+              type="text"
+              id="restaurantName"
+              name="restaurant_name"
+              maxlength="150"
+              required
+            >
+          </label>
+
+          <label>
+            Business Type
+            <input
+              type="text"
+              id="businessType"
+              name="business_type"
+              maxlength="60"
+            >
+          </label>
+
+          <label>
+            Cuisine
+            <input
+              type="text"
+              id="restaurantCuisine"
+              name="cuisine"
+              maxlength="60"
+            >
+          </label>
+
+          <label>
+            Restaurant Phone
+            <input
+              type="tel"
+              id="restaurantPhone"
+              name="restaurant_phone"
+              maxlength="15"
+            >
+          </label>
+
+          <label>
+            Restaurant Email
+            <input
+              type="email"
+              id="restaurantEmail"
+              name="restaurant_email"
+              maxlength="255"
+            >
+          </label>
+
+          <label>
+            Established Year
+            <input
+              type="text"
+              id="established"
+              name="established"
+              maxlength="10"
+            >
+          </label>
+
+          <label>
+            Opening Time
+            <input
+              type="time"
+              id="openingTime"
+              name="opening_time"
+            >
+          </label>
+
+          <label>
+            Closing Time
+            <input
+              type="time"
+              id="closingTime"
+              name="closing_time"
+            >
+          </label>
+
+          <label>
+            Average Price for Two (₹)
+            <input
+              type="number"
+              id="priceForTwo"
+              name="price_for_two"
+              min="0"
+              step="1"
+            >
+          </label>
+
+          <label>
+            Restaurant Capacity
+            <input
+              type="number"
+              id="restaurantCapacity"
+              name="capacity"
+              min="0"
+              step="1"
+            >
+          </label>
+
+          <label>
+            City
+            <input
+              type="text"
+              id="restaurantCity"
+              name="restaurant_city"
+              maxlength="100"
+            >
+          </label>
+
+          <label>
+            PIN Code
+            <input
+              type="text"
+              id="restaurantPin"
+              name="restaurant_pin"
+              maxlength="10"
+            >
+          </label>
+
+          <label>
+            Complete Restaurant Address
+            <textarea
+              id="restaurantAddress"
+              name="restaurant_address"
+              rows="3"
+            ></textarea>
+          </label>
+
+          <label>
+            Restaurant Description
+            <textarea
+              id="restaurantDescription"
+              name="description"
+              rows="4"
+            ></textarea>
+          </label>
+
+          <button type="submit" class="primary-btn">
+            Save Restaurant Details
+          </button>
+
+        </form>
+      </section>
+    </section>
+
+
+    <!-- Menu Management -->
+    <section class="page-view" id="view-menu" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>Menu Management</h2>
+          <p>Manage the food items offered by your restaurant.</p>
+        </div>
+      </div>
+
+      <section class="content-card">
+        <div class="section-heading">
+          <div>
+            <h3>Add New Food Item</h3>
+            <p>Add a dish to your restaurant menu.</p>
+          </div>
+        </div>
+
+        <form id="dishForm" class="dish-form">
+          <label>Dish Name
+            <input id="dName" placeholder="Enter dish name" required maxlength="120">
+          </label>
+          <label>Food Photo<input id="dImage" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+          <img id="dImagePreview" class="dish-photo-preview" alt="Food photo preview" hidden><button id="resizeDishPhoto" class="action-btn" type="button" hidden>Resize photo</button><small>JPG, PNG or WebP · up to 5 MB</small></label>
+          <label>Price (₹)
+            <input id="dPrice" type="number" min="1" placeholder="Enter price" required>
+          </label>
+
+          <button class="primary-btn" type="submit">+ Add Food Item</button>
+        </form>
+      </section>
+
+      <section class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Your Food Items</h2>
+            <p>Manage availability of your menu items.</p>
+          </div>
+        </div>
+        <div id="menu" class="menu-grid">
+          <div class="empty-state">Loading menu items...</div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Orders -->
+    <section class="page-view" id="view-orders" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>Order Management</h2>
+          <p>View and manage your restaurant orders.</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <div id="orders" class="orders-list">
+          <div class="empty-state">Loading orders...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offers -->
+    <!-- Offers -->
+    <section class="page-view" id="view-offers" hidden>
+      <section class="welcome-banner">
+        <div>
+          <span class="eyebrow">GROW YOUR BUSINESS</span>
+          <h1>Offers & Discounts 🏷️</h1>
+          <p>Create and manage promotions for your restaurant or selected dishes.</p>
+        </div>
+        <div class="welcome-art">🍽️</div>
+      </section>
+
+      <section class="content-card">
+        <h2 id="offerFormHeading">Create New Offer</h2>
+        <p class="card-description">Set your discount, choose dishes and select offer dates.</p>
+        <form id="sellerOfferForm" class="dish-form">
+          <input type="hidden" id="offerEditId">
+          <label>Offer Code<input id="offerCode" maxlength="20" required placeholder="WELCOME20"></label>
+          <label>Description<input id="offerDescription" maxlength="200" required placeholder="Special discount"></label>
+          <label>Discount Type
+            <select id="offerDiscountType">
+              <option value="percentage">Percentage (%)</option>
+              <option value="fixed">Fixed amount (₹)</option>
+            </select>
+          </label>
+          <label>Discount Value<input id="offerDiscountValue" type="number" min="1" step="1" required></label>
+          <label>Applies To
+            <select id="offerScope">
+              <option value="restaurant">Entire restaurant</option>
+              <option value="items">Selected dishes</option>
+            </select>
+          </label>
+          <label>Start Date<input id="offerStartDate" type="date" required></label>
+          <label>End Date<input id="offerExpiry" type="date" required></label>
+          <div id="offerDishPicker" hidden>
+            <strong>Select dishes</strong>
+            <div id="offerDishList" class="menu"></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="offerSaveButton">Create Offer</button>
+            <button class="btn" type="button" id="offerCancelEdit" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="content-card">
+        <h2>Your Offers</h2>
+        <p class="card-description">Manage your restaurant promotions.</p>
+        <div id="sellerOffersList"><div class="empty-state">Loading your offers...</div></div>
+      </section>
+    </section>
+
+    <!-- Reviews -->
+    <section class="page-view" id="view-reviews" hidden>
+      <section class="content-card">
+        <h2>Customer Reviews ⭐</h2>
+        <p class="card-description">Monitor feedback submitted by your customers.</p>
+        <p id="sellerReviewSummary" role="status">Loading reviews…</p>
+        <div id="sellerReviewList"></div>
+      </section>
+    </section>
+
+    <!-- Notifications -->
+    <section class="page-view" id="view-notifications" hidden>
+      <section class="content-card">
+        <h2>Notifications 🔔</h2>
+        <p class="card-description">View important restaurant updates and alerts.</p>
+        <button id="panelNotificationReadAll" class="action-btn" type="button" hidden>Mark all as read</button>
+        <p id="panelNotificationStatus" role="status">Loading notifications…</p>
+        <div id="panelNotificationList"></div>
+      </section>
+    </section>
+
+    <!-- Help & Support -->
+    <section class="page-view" id="view-support" hidden>
+      <div id="supportMount"></div>
+    </section>
+
+    <!-- My Profile -->
+    <section class="page-view" id="view-profile" hidden>
+      <section class="content-card">
+        <h2>My Profile</h2>
+        <p class="card-description">View your seller account information.</p>
+        <div id="sellerProfileContent" class="empty-state">
+          Seller profile details will be connected to your account in Phase 2.
+        </div>
+      </section>
+    </section>
+
+  </div>
+</main>
+
+<dialog id="dishPhotoEditor" class="dish-photo-editor" aria-labelledby="dishPhotoEditorTitle">
+  <form id="dishPhotoEditorForm">
+    <h2 id="dishPhotoEditorTitle">Resize food photo</h2>
+    <img id="dishPhotoEditorPreview" alt="Full food photo preview">
+    <label for="dishPhotoScale">Image size</label>
+    <input id="dishPhotoScale" type="range" min="1" max="100" value="100">
+    <output id="dishPhotoDimensions" for="dishPhotoScale"></output>
+    <p id="dishPhotoError" role="status"></p>
+    <div class="dish-photo-editor-actions">
+      <button id="cancelDishPhoto" class="action-btn" type="button">Cancel</button>
+      <button id="applyDishPhoto" class="primary-btn" type="submit">Use photo</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="/foodie-location.js"></script>
+<script>FoodieLocation.chip(document.getElementById("locChip"),{auto:true});</script>
+<script src="/invoice-preview.js"></script>
+<script src="/panel-notifications.js"></script><script src="/panel-support.js"></script><script src="seller-dashboard.js?v=support"></script>
+</body>
+</html>

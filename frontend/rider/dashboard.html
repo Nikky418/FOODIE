@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foodie | Rider Hub</title>
+<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="/panel-notifications.css">
+  <link rel="stylesheet" href="/panel-support.css">
+<link rel="stylesheet" href="/foodie-theme.css">
+<style>.fd-loc{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35)}#locChip{display:inline-flex;margin-right:12px}@media(max-width:700px){#locChip .fd-loc{max-width:130px}}</style>
+<style>
+.bonus-card{margin-top:18px;padding:22px}.bonus-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.bonus-head h3{margin:0 0 4px;font-size:18px}.bonus-head p{margin:0;color:#7a6f68;font-size:14px}
+.bonus-next{font-size:30px;color:#f26a1b;white-space:nowrap}
+.bonus-dots{display:flex;gap:10px;margin:18px 0}.bonus-dots i{flex:1;height:12px;border-radius:99px;background:#f1e6dc}
+.bonus-dots i.on{background:linear-gradient(90deg,#ff9a3c,#f26a1b)}
+.bonus-ladder{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bonus-ladder li{border:1px solid #f0e2d6;border-radius:12px;padding:12px;display:grid;gap:2px;font-size:13px;color:#7a6f68}
+.bonus-ladder li b{font-size:20px;color:#2b211b}.bonus-ladder li span{font-weight:800;color:#f26a1b;font-size:16px}
+.bonus-ladder li.next{border-color:#f26a1b;background:#fff4ea}.bonus-note{color:#7a6f68}
+@media(max-width:560px){.bonus-ladder{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+  <div class="layout individual-layout">
+    <main class="main">
+      <header class="topbar">
+        <a class="brand top-brand" href="#overview">
+          <img class="brand-icon fd-logo" src="/foodie-logo.svg" alt="">
+          <span><b>FOODIE</b><small>Rider Partner</small></span>
+        </a>
+
+        <nav class="top-nav" aria-label="Rider navigation">
+          <button class="nav active" data-tab="overview">Overview</button>
+          <button class="nav" data-tab="available">Available pickups</button>
+          <button class="nav" data-tab="active">My deliveries</button>
+          <button class="nav" data-tab="completed">Completed</button>
+          <button class="nav" data-tab="earnings">Earnings</button>
+          <button class="nav" data-tab="reviews">Reviews</button>
+          <button class="nav" data-tab="notifications">Notifications</button>
+          <button class="nav" data-tab="help">Help &amp; Support <em id="supportBadge" hidden>0</em></button>
+        </nav>
+
+        <div class="top-right">
+          <span id="locChip"></span>
+          <div class="top-user">
+            <div class="avatar tiny">🛵</div>
+            <b id="topName">Rider</b>
+            <button class="profile-menu" data-tab="profile">My profile</button>
+          </div>
+          <button class="profile-menu" id="logoutBtn">Log out</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="tab-page show" id="tab-overview">
+          <div class="welcome">
+            <div>
+              <p class="eyebrow">YOUR FOODIE RIDER HUB</p>
+              <h1>Hello, <span id="welcomeName">Rider</span>! Ready to ride?</h1>
+              <p class="sub">Deliver delicious moments. Make every trip count.</p>
+            </div>
+            <div class="online-box">
+              <div>
+                <b>Availability</b>
+                <small id="onlineLabel">You are offline</small>
+              </div>
+              <button class="toggle" id="onlineToggle" aria-label="Toggle availability" aria-pressed="false">
+                <span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="online-banner" id="onlineBanner">
+            <div class="banner-icon">🛵</div>
+            <div>
+              <b id="bannerTitle">You're offline right now</b>
+              <p id="bannerText">Go online when you're ready to receive food delivery requests.</p>
+            </div>
+            <button id="onlineAction">Go online</button>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <h2>Today's performance</h2>
+              <p>Here's how your delivery day is going.</p>
+            </div>
+            <span class="date-pill">Today · <span id="todayDate"></span></span>
+          </div>
+
+          <div class="stats">
+            <article class="stat orange-tint">
+              <div class="stat-head">Total deliveries <span>🛵</span></div>
+              <strong id="statDeliveries">0</strong>
+              <small class="up">Completed today</small>
+            </article>
+            <article class="stat purple-tint">
+              <div class="stat-head">Today's earnings <span>₹</span></div>
+              <strong id="statEarnings">₹0</strong>
+              <small class="up">Delivery earnings</small>
+            </article>
+            <article class="stat green-tint">
+              <div class="stat-head">Active deliveries <span>📦</span></div>
+              <strong id="statActive">0</strong>
+              <small>Orders in progress</small>
+            </article>
+            <article class="stat yellow-tint">
+              <div class="stat-head">Customer rating <span>⭐</span></div>
+              <strong id="statRating">—</strong>
+              <small id="ratingCaption">Based on customer reviews</small>
+            </article>
+          </div>
+
+          <div class="main-grid">
+            <section class="panel feedback-panel">
+              <div class="panel-title">
+                <div>
+                  <h2>Customer feedback</h2>
+                  <p>Recent ratings from your deliveries</p>
+                </div>
+                <span class="rating-average" id="ratingAverage">⭐ —</span>
+              </div>
+              <div id="reviewsList">
+                <p class="sub-note">Your customer reviews will appear here.</p>
+              </div>
+            </section>
+
+            <section class="panel area-panel">
+              <div class="panel-title">
+                <div>
+                  <h2>My delivery areas</h2>
+                  <p>Choose the areas where you can accept deliveries.</p>
+                </div>
+                <span class="area-icon">📍</span>
+              </div>
+              <div class="area-tags" id="areaTags"></div>
+              <div class="add-area">
+                <input id="areaInput" maxlength="100" placeholder="Add delivery area">
+                <button id="addArea">+ Add</button>
+              </div>
+              <div class="location-status">
+                <i></i> Manage the areas where you are available
+              </div>
+            </section>
+          </div>
+
+          <section class="orders-section">
+            <div class="orders-toolbar">
+              <div>
+                <h2>My deliveries</h2>
+                <p>Manage your food orders from pickup to doorstep.</p>
+              </div>
+              <label class="search">
+                <span>⌕</span>
+                <input id="orderSearch" placeholder="Search by order ID or restaurant">
+              </label>
+            </div>
+
+            <div class="tabs" role="tablist">
+              <button class="filter active" data-filter="all">All <b id="countAll">0</b></button>
+              <button class="filter" data-filter="active">Active <b id="countActive">0</b></button>
+              <button class="filter" data-filter="completed">Completed <b id="countCompleted">0</b></button>
+              <button class="filter" data-filter="cancelled">Cancelled <b id="countCancelled">0</b></button>
+            </div>
+
+            <div class="order-list" id="orderList">
+              <div class="panel empty">Loading your deliveries…</div>
+            </div>
+          </section>
+        </section>
+
+        <section class="tab-page" id="tab-available">
+          <div class="page-heading">
+            <p class="eyebrow">NEW FOOD DELIVERY REQUESTS</p>
+            <h1>Available pickups</h1>
+            <p>Orders available for riders in your area.</p>
+          </div>
+          <div class="order-list" id="availableList">
+            <div class="panel empty">Loading available orders…</div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-active">
+          <div class="page-heading">
+            <p class="eyebrow">PICK UP AND DELIVER</p>
+            <h1>My deliveries</h1>
+            <p>Track accepted food orders and update their delivery status.</p>
+          </div>
+          <div class="order-list" id="activeList"></div>
+        </section>
+
+        <section class="tab-page" id="tab-completed">
+          <div class="page-heading">
+            <p class="eyebrow">YOUR DELIVERY RECORD</p>
+            <h1>Completed deliveries</h1>
+            <p>Review orders successfully delivered to customers.</p>
+          </div>
+          <div class="order-list" id="completedList"></div>
+        </section>
+
+        <section class="tab-page" id="tab-earnings">
+          <div class="page-heading">
+            <p class="eyebrow">YOUR WORK, YOUR REWARD</p>
+            <h1>Earnings</h1>
+            <p>See your delivery pay and bonus progress.</p>
+          </div>
+
+          <div class="stats">
+            <article class="stat orange-tint">
+              <div class="stat-head">Today's earnings</div>
+              <strong id="earnToday">₹0</strong>
+              <small>Base delivery pay today</small>
+            </article>
+            <article class="stat purple-tint">
+              <div class="stat-head">Total earnings</div>
+              <strong id="earnTotal">₹0</strong>
+              <small>Includes delivery bonuses</small>
+            </article>
+            <article class="stat green-tint">
+              <div class="stat-head">Completed orders</div>
+              <strong id="earnCount">0</strong>
+            </article>
+            <article class="stat yellow-tint">
+              <div class="stat-head">Average per delivery</div>
+              <strong id="earnAverage">₹0</strong>
+            </article>
+            <article class="stat orange-tint">
+              <div class="stat-head">Delivery bonuses</div>
+              <strong id="earnBonus">₹0</strong>
+              <small id="earnNextBonus">Loading bonus progress…</small>
+            </article>
+          </div>
+
+          <section class="panel bonus-card" aria-labelledby="bonusTitle">
+            <div class="bonus-head">
+              <div><h3 id="bonusTitle">Delivery bonus</h3><p id="bonusLine">Complete 5 deliveries to unlock your next bonus.</p></div>
+              <strong class="bonus-next" id="bonusNext">₹50</strong>
+            </div>
+            <div class="bonus-dots" id="bonusDots" aria-hidden="true"></div>
+            <ol class="bonus-ladder" id="bonusLadder">
+              <li data-step="0"><b>5</b> deliveries<span>₹50</span></li>
+              <li data-step="1"><b>10</b> deliveries<span>₹80</span></li>
+              <li data-step="2"><b>15</b> deliveries<span>₹110</span></li>
+            </ol>
+            <small class="bonus-note">After 15 deliveries the cycle starts again at ₹50.</small>
+          </section>
+        </section>
+
+        <section class="tab-page" id="tab-profile">
+          <div class="page-heading">
+            <p class="eyebrow">YOUR FOODIE ACCOUNT</p>
+            <h1>My rider profile</h1>
+            <p>View and update your personal and vehicle details.</p>
+          </div>
+
+          <form class="panel profile" id="profileForm">
+            <div class="avatar profile-avatar">🛵</div>
+            <div>
+              <h2 id="profileNameHeading">Rider</h2>
+              <p>Approved Foodie Delivery Partner</p>
+              <span class="status delivered" id="profileStatus">Approved</span>
+            </div>
+
+            <div class="profile-grid">
+              <label>
+                Full name
+                <input id="profileName" name="name" required maxlength="100">
+              </label>
+              <label>
+                Phone number
+                <input id="profilePhone" name="phone" required maxlength="10" inputmode="numeric">
+              </label>
+              <label>
+                Email address
+                <input id="profileEmail" readonly>
+              </label>
+              <label>
+                Vehicle type
+                <input id="profileVehicle" name="vehicle" maxlength="20">
+              </label>
+              <label>
+                Vehicle number
+                <input id="profileVehicleNumber" name="vehicle_number" maxlength="20">
+              </label>
+              <label>
+                City
+                <input id="profileCity" name="city" maxlength="100">
+              </label>
+              <label>
+                Driving licence number
+                <input id="profileLicence" readonly>
+              </label>
+            </div>
+
+            <button class="primary-action" type="submit">Save profile changes</button>
+          </form>
+        </section>
+
+        <section class="tab-page" id="tab-reviews">
+          <div class="page-heading">
+            <h1>Delivery Reviews</h1>
+            <p id="deliveryReviewSummary" role="status">Loading reviews…</p>
+          </div>
+          <div class="panel" id="deliveryReviewList"></div>
+        </section>
+
+        <section class="tab-page" id="tab-notifications">
+          <div class="page-heading">
+            <h1>Notifications</h1>
+            <p>Pickup requests, delivery updates, and account alerts.</p>
+          </div>
+          <div class="panel">
+            <button id="panelNotificationReadAll" class="primary-action" type="button" hidden>
+              Mark all as read
+            </button>
+            <p id="panelNotificationStatus" role="status">Loading notifications…</p>
+            <div id="panelNotificationList"></div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-help">
+          <div class="page-heading">
+            <p class="eyebrow">WE'RE HERE FOR YOU</p>
+            <h1>Help &amp; Support</h1>
+            <p>Get assistance with orders, payments or your rider account.</p>
+          </div>
+          <div id="supportMount"></div>
+        </section>
+
+        <footer>
+          © 2026 Foodie · Good Food, Good Mood!
+          <button class="footer-help" data-tab="help">Help &amp; Support</button>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/foodie-location.js"></script>
+  <script>FoodieLocation.chip(document.getElementById("locChip"),{auto:true});</script>
+  <script src="/panel-notifications.js"></script>
+  <script src="/panel-support.js"></script>
+  <script src="dashboard.js?v=support"></script>
+</body>
+</html>

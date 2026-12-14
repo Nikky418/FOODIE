@@ -1,0 +1,34 @@
+#panelNotificationList {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.panel-notification {
+  padding: 0.85rem 1rem;
+  border: 1px solid #e6e7ea;
+  border-inline-start: 3px solid #d0d4da;
+  border-radius: 0.75rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.panel-notification.is-unread {
+  border-inline-start-color: #db610b;
+  background: #fff7ef;
+}
+
+.panel-notification p {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.panel-notification time {
+  display: inline-block;
+  margin-inline-end: 0.75rem;
+  color: #555e6b;
+  font-size: 0.875rem;
+}
+
+#panelNotificationReadAll[hidden] {
+  display: none;
+}

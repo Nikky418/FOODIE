@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f26a1b">
+  <title>Log in | Foodie</title>
+<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
+  <link rel="stylesheet" href="/foodie-theme.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="fd-body cx-body">
+    <div class="cx"><aside class="cx-art" aria-hidden="false">
+    <a class="fd-brand" href="/"><img class="fd-logo" src="/foodie-logo.svg" alt="" width="38" height="38">foodie</a>
+    <div class="cx-food"><span>🍔</span><span>🍕</span><span>🍜</span><span>🍛</span><span>🥗</span><span>🍰</span></div>
+    <div class="cx-copy"><small>FOR HUNGRY CUSTOMERS</small><h2>Take a chill,<br><em>take a bite.</em></h2><p>Fresh food from kitchens near you, at your door in minutes.</p></div>
+  </aside>
+  <main class="cx-form">
+    <section class="fd-auth-card">
+      <h1>Welcome <em>back</em></h1>
+      <p class="sub" id="sub">Log in to pick up where your last order left off.</p>
+      <div class="fd-alert" id="message" role="alert" hidden></div>
+      <form id="login-form">
+        <div class="fd-field">
+          <label for="identity">Email or name</label>
+          <input class="fd-input" id="identity" name="identity" type="text" required autocomplete="username" placeholder="you@example.com">
+        </div>
+        <div class="fd-field">
+          <label for="password">Password</label>
+          <div class="fd-pw"><input class="fd-input" id="password" name="password" type="password" required autocomplete="current-password" placeholder="Your password"><button type="button" data-eye="password">Show</button></div>
+        </div>
+        <div class="fd-row"><span></span><a class="fd-link" id="forgot" href="/forgot-password?role=customer">Forgot password?</a></div>
+        <button class="fd-btn block" type="submit">Log in</button>
+      </form>
+      <p class="fd-auth-foot">New to Foodie? <a id="signup" href="register.html">Create an account</a></p>
+    </section>
+  <a class="cx-back" href="/customer/">← Continue browsing</a></main></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foodie – Order food online</title>
+<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=full-food-photo">
+<link rel="stylesheet" href="/foodie-theme.css">
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="/panel-notifications.css">
+<link rel="stylesheet" href="/panel-support.css">
+</head>
+<body class="app-body customer-shell shop">
+
+  <header class="shop-header">
+    <div class="shop-bar">
+      <a class="fd-brand" href="/customer/" id="brandHome" aria-label="Foodie home"><img class="fd-logo" src="/foodie-logo.svg" alt="" width="40" height="40">foodie</a>
+
+      <div class="deliver-to" title="Detect my location">
+        <small>DELIVER TO</small>
+        <div id="locChip"></div>
+      </div>
+
+      <nav class="customer-nav shop-nav" aria-label="Customer">
+        <button type="button" id="navSearch" data-view="restaurants"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+        <button type="button" data-view="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Orders</span></button>
+        <button type="button" id="topBell" data-view="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Notifications</span></button>
+        <button type="button" class="cart-btn" data-view="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Cart</span><b id="cartCount">0</b></button>
+
+        <div class="acct" id="acct">
+          <button type="button" class="acct-btn" id="topProfile" aria-haspopup="true" aria-expanded="false">
+            <span class="customer-avatar small" id="topAvatar">C</span><span class="acct-name" id="topName">Customer</span><span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="acct-menu" id="acctMenu" hidden>
+            <div class="acct-head"><span class="customer-avatar" id="sideAvatar">C</span><div><strong id="sideName">Customer</strong><small id="acctSub">Customer</small></div></div>
+            <button type="button" data-view="profile">⚙️ Settings &amp; saved addresses</button>
+            <button type="button" data-view="orders">🧾 My orders</button>
+            <button type="button" data-view="reviews">⭐ My reviews</button>
+            <button type="button" data-view="support">🎧 Help &amp; support <b id="supportBadge" class="nav-badge" hidden>0</b></button>
+            <button type="button" id="logout">↪ Log out</button>
+            <button type="button" id="signinSide" hidden>↪ Sign in</button>
+          </div>
+        </div>
+        <a class="fd-btn sm" id="topSignin" href="login.html" hidden>Sign in</a>
+      </nav>
+
+      <div class="shop-pills">
+        <a class="pill" href="/seller/seller-account.html">Partner with foodie</a>
+        <a class="pill" href="/rider/login.html">Ride with us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="customer-main">
+    <div class="visually-hidden"><span id="welcome">Welcome to Foodie</span></div>
+
+    <div class="customer-content">
+
+      <!-- HOME DASHBOARD -->
+      <section id="v-dashboard" class="customer-view">
+        <section class="shop-hero">
+          <div class="hero-text">
+            <span class="hero-kicker">ORDER ONLINE · FREE DELIVERY</span>
+            <h1 id="dashboardGreeting">Great food, <em>delivered with care.</em></h1>
+            <p class="hero-quote">Discover trusted kitchens near you and get fresh meals at your door in minutes.</p>
+            <div class="customer-search hero-search">
+              <input id="homeSearch" type="search" placeholder="Search restaurants or dishes" aria-label="Search restaurants or dishes">
+              <button class="btn" id="homeSearchBtn" type="button">Search</button>
+            </div>
+            <ul class="hero-facts"><li><b>30 min</b><span>Average delivery</span></li><li><b>₹0</b><span>Delivery fee</span></li><li><b>100%</b><span>Verified partners</span></li></ul>
+          </div>
+          <div class="hero-tiles" aria-hidden="true">
+            <div class="tile t1"><span>🍛</span><small>Biryani</small></div>
+            <div class="tile t2"><span>🍕</span><small>Pizza</small></div>
+            <div class="tile t3"><span>🍔</span><small>Burgers</small></div>
+            <div class="tile t4"><span>🥗</span><small>Healthy</small></div>
+          </div>
+        </section>
+
+        <section class="promo-row" aria-label="Offers">
+          <article class="promo p1"><span class="pi">🛵</span><div><b>Free delivery</b><small>On every order, no minimum spend</small></div><button type="button" class="promo-cta" data-category="">Order now →</button></article>
+          <article class="promo p2"><span class="pi">🏷️</span><div><b>Coupons &amp; offers</b><small>Apply restaurant offers at checkout and save more</small></div><button type="button" class="promo-cta" data-promo="cart">View cart →</button></article>
+          <article class="promo p3"><span class="pi">⭐</span><div><b>Top-rated kitchens</b><small>Rated by real customers near you</small></div><button type="button" class="promo-cta" data-promo="rated">Explore →</button></article>
+        </section>
+
+        <section class="content-section cat-section">
+          <div class="section-heading center cat-head">
+            <div class="chef" aria-hidden="true">
+              <svg viewBox="0 0 200 240" width="130" height="156" role="img">
+                <ellipse cx="100" cy="230" rx="62" ry="8" fill="#000" opacity=".08"/>
+                <!-- body -->
+                <path d="M52 232 L56 150 Q100 128 144 150 L148 232 Z" fill="#fff" stroke="#f1d6bd" stroke-width="2"/>
+                <path d="M84 146 L100 176 L116 146 Q100 140 84 146Z" fill="#f26a1b"/>
+                <circle cx="100" cy="196" r="4" fill="#f26a1b"/><circle cx="100" cy="214" r="4" fill="#f26a1b"/>
+                <!-- serving dome (left arm) -->
+                <g class="chef-dome"><path d="M18 168 Q40 136 62 168Z" fill="#ffb877" stroke="#f26a1b" stroke-width="2"/><rect x="14" y="168" width="52" height="6" rx="3" fill="#f26a1b"/><circle cx="40" cy="140" r="3.5" fill="#f26a1b"/>
+                  <g class="steam"><path d="M30 128 q-5 -8 0 -14 q5 -6 0 -12" fill="none" stroke="#f26a1b" stroke-width="2.5" stroke-linecap="round" opacity=".5"/><path d="M48 126 q-5 -8 0 -14 q5 -6 0 -12" fill="none" stroke="#f26a1b" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></g></g>
+                <path d="M58 156 Q52 168 50 172" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+                <circle cx="50" cy="172" r="8" fill="#f5c9a0"/>
+                <!-- waving arm -->
+                <g class="chef-wave"><path d="M142 156 Q158 150 164 122" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M142 156 Q158 150 164 122" fill="none" stroke="#f1d6bd" stroke-width="1.5" stroke-linecap="round" opacity=".0"/><circle cx="165" cy="114" r="9" fill="#f5c9a0"/></g>
+                <!-- head -->
+                <circle cx="100" cy="98" r="36" fill="#f5c9a0"/>
+                <circle cx="74" cy="108" r="6" fill="#ffb49a" opacity=".55"/><circle cx="126" cy="108" r="6" fill="#ffb49a" opacity=".55"/>
+                <g class="chef-eyes"><ellipse cx="86" cy="96" rx="4" ry="5" fill="#2a1a10"/><ellipse cx="114" cy="96" rx="4" ry="5" fill="#2a1a10"/></g>
+                <path d="M84 118 Q100 130 116 118" fill="none" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/>
+                <path d="M82 84 Q86 80 92 82 M108 82 Q114 80 118 84" fill="none" stroke="#5a3b22" stroke-width="3" stroke-linecap="round"/>
+                <!-- hat -->
+                <rect x="70" y="52" width="60" height="18" rx="4" fill="#fff" stroke="#f1d6bd" stroke-width="2"/>
+                <circle cx="78" cy="40" r="18" fill="#fff" stroke="#f1d6bd" stroke-width="2"/><circle cx="100" cy="32" r="21" fill="#fff" stroke="#f1d6bd" stroke-width="2"/><circle cx="122" cy="40" r="18" fill="#fff" stroke="#f1d6bd" stroke-width="2"/>
+                <rect x="72" y="46" width="56" height="22" fill="#fff"/><rect x="70" y="62" width="60" height="6" fill="#f26a1b"/>
+              </svg>
+            </div>
+  <div><span class="mini-kicker">THE FLAVOUR FINDER</span><h2>Tell me, what you wish!</h2><p>Pick a craving. We'll find the best nearby.</p></div>
+          </div>
+          <div class="category-grid">
+            <button class="category-card" data-category="Biryani"><span>🍛</span><strong>Biryani</strong></button>
+            <button class="category-card" data-category="Pizza"><span>🍕</span><strong>Pizza</strong></button>
+            <button class="category-card" data-category="South Indian"><span>🥞</span><strong>South Indian</strong></button>
+            <button class="category-card" data-category="Chinese"><span>🥡</span><strong>Chinese</strong></button>
+            <button class="category-card" data-category="Burger"><span>🍔</span><strong>Burgers</strong></button>
+            <button class="category-card" data-category="Dessert"><span>🍰</span><strong>Desserts</strong></button>
+            <button class="category-card" data-category="Kebab"><span>🍢</span><strong>Kebabs</strong></button>
+            <button class="category-card" data-category="Seafood"><span>🦐</span><strong>Seafood</strong></button>
+            <button class="category-card" data-category="Healthy"><span>🥗</span><strong>Healthy</strong></button>
+            <button class="category-card" data-category="Street"><span>🌮</span><strong>Street food</strong></button>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <h2>Restaurants with online food delivery near you</h2>
+              <p>Explore available restaurants and their menus.</p>
+            </div>
+            <button class="text-action" data-view="restaurants" type="button">View all →</button>
+          </div>
+          <div id="dashboardRestaurants" class="grid"></div>
+        </section>
+      </section>
+
+      <!-- RESTAURANTS -->
+      <section id="v-restaurants" class="customer-view" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Explore Restaurants 🍽️</h1>
+            <p>Discover delicious food from restaurants near you.</p>
+          </div>
+          <button class="text-action" data-view="dashboard" type="button">← Dashboard</button>
+        </div>
+
+        <div class="customer-search">
+          <input id="restaurantSearch" type="search" placeholder="Search restaurant name or city...">
+          <button class="btn" id="restaurantSearchBtn" type="button">Search</button>
+        </div>
+
+        <div class="filter-row">
+          <label>Filter by City
+            <select id="cityFilter"><option value="">All Cities</option></select>
+          </label>
+          <label>Restaurant Status
+            <select id="statusFilter"><option value="">All Restaurants</option><option value="open">Open</option></select>
+          </label>
+          <button class="btn-outline" id="clearFilters" type="button">Clear Filters</button>
+        </div>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <h2>Available Restaurants</h2>
+              <p>Explore our restaurant collection.</p>
+            </div>
+            <span id="restaurantCount" class="muted-count"></span>
+          </div>
+          <div id="customerOffers" class="content-section" style="margin-bottom:22px">
+            <div class="section-heading">
+              <div>
+                <h2>Offers & Discounts</h2>
+                <p>Save more on delicious meals from our restaurants.</p>
+              </div>
+            </div>
+            <div id="customerOffersList" class="grid">
+              <p class="muted-count">Loading available offers…</p>
+            </div>
+          </div>
+          <div id="restList" class="grid"></div>
+          <div id="menuBox" hidden>
+            <button class="link-btn" id="backRest" type="button">← All restaurants</button>
+            <h2 id="menuTitle"></h2>
+            <div id="menuList" class="menu"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- CART -->
+      <section id="v-cart" class="customer-view" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>My Shopping Cart</h1>
+            <p>Review your delicious selections before checkout.</p>
+          </div>
+        </div>
+        <div class="white-panel cart-panel">
+          <div id="cartBox"></div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="v-orders" class="customer-view" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>My Orders</h1>
+            <p>Track and manage all your food orders.</p>
+          </div>
+          <button class="btn" data-view="restaurants" type="button">+ New Order</button>
+        </div>
+        <section id="checkoutInvoice" class="content-section" hidden>
+          <p id="checkoutInvoiceMessage" role="status"></p>
+          <button id="checkoutInvoiceButton" class="btn-sm" type="button">View Invoice</button>
+        </section>
+        <section class="customer-hero compact-hero">
+          <div class="hero-copy">
+            <span class="hero-kicker">YOUR FOOD JOURNEY</span>
+            <h2>Every order,<br>all in one place.</h2>
+            <p>Keep track of your orders and follow their delivery progress.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">🛵</div>
+        </section>
+        <div class="summary-grid">
+          <div class="summary-card"><span>Total Orders</span><strong id="totalOrders">—</strong></div>
+          <div class="summary-card"><span>Active Orders</span><strong id="activeOrders">—</strong></div>
+          <div class="summary-card"><span>Delivered Orders</span><strong id="deliveredOrders">—</strong></div>
+        </div>
+        <section class="content-section">
+          <div class="section-heading">
+            <div><h2>Order History</h2><p>Your recent and previous orders.</p></div>
+          </div>
+          <div id="orderList" class="orders"></div>
+        </section>
+      </section>
+
+      <!-- REVIEWS -->
+      <section id="v-reviews" class="customer-view" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>My Reviews ⭐</h1>
+            <p>Share your experience with restaurants and delivery riders.</p>
+          </div>
+        </div>
+        <section class="customer-hero compact-hero">
+          <div class="hero-copy">
+            <span class="hero-kicker">YOUR FEEDBACK MATTERS</span>
+            <h2>Rate Your<br>Experience!</h2>
+            <p>Your feedback helps restaurants improve and gives other customers confidence.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">⭐</div>
+        </section>
+        <div class="summary-grid">
+          <div class="summary-card"><span>Restaurant Reviews</span><strong id="restaurantReviewCount">—</strong></div>
+          <div class="summary-card"><span>Rider Reviews</span><strong id="riderReviewCount">—</strong></div>
+          <div class="summary-card"><span>Eligible Orders</span><strong id="eligibleReviewCount">—</strong></div>
+        </div>
+        <section class="content-section">
+          <div class="white-panel">
+            <h2>Review a Restaurant</h2>
+            <p>Choose a delivered order to share your experience.</p>
+            <div id="restaurantReviewList"></div>
+          </div>
+          <div class="white-panel">
+            <h2>Review a Delivery Rider</h2>
+            <p>Share feedback about your delivery after the order arrives.</p>
+            <div id="riderReviewList"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="v-profile" class="customer-view" hidden>
+        <div class="page-heading">
+          <div><h1>My Profile</h1><p>Manage your personal information and account details.</p></div>
+        </div>
+        <div class="profile-banner">
+          <div class="customer-avatar profile-avatar" id="profileAvatar">C</div>
+          <div><h2 id="profileName">Customer</h2><p id="profileEmail">—</p></div>
+        </div>
+        <div class="profile-grid">
+          <section class="white-panel">
+            <h2>Personal Information</h2>
+            <p>Update your personal information. Your registered email address cannot be changed here.</p>
+            <form id="customerProfileForm">
+              <label>Full Name<input id="profileFullName" type="text" maxlength="100" required></label>
+              <label>Email Address<input id="profileEmailInput" type="email" readonly></label>
+              <label>Phone Number<input id="profilePhone" type="tel" maxlength="10" inputmode="numeric" required></label>
+              <label>City<input id="profileCityInput" type="text" maxlength="100"></label>
+              <button class="primary-btn" type="submit">Save Changes</button>
+            </form>
+          </section>
+          <section class="white-panel addr-panel" id="addressBook">
+            <div class="addr-head">
+              <div><h2>Saved addresses</h2><p>Add the places you order to. Pick one at checkout in a single tap.</p></div>
+              <button class="btn-sm" id="addrNew" type="button">+ Add address</button>
+            </div>
+            <div id="addrList" class="addr-list"></div>
+
+            <form id="addrForm" class="addr-form" hidden novalidate>
+              <h3 id="addrFormTitle">New address</h3>
+              <div class="addr-labels" role="group" aria-label="Address type">
+                <button type="button" class="chip on" data-label="Home">🏠 Home</button>
+                <button type="button" class="chip" data-label="Work">🏢 Work</button>
+                <button type="button" class="chip" data-label="Other">📍 Other</button>
+              </div>
+              <label>Full address
+                <textarea id="addrText" rows="3" maxlength="300" placeholder="Flat / house no, street, area, landmark" required></textarea>
+              </label>
+              <div class="addr-grid">
+                <label>City<input id="addrCity" type="text" maxlength="100" placeholder="City"></label>
+                <label>PIN code<input id="addrPin" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN"></label>
+              </div>
+              <button type="button" class="fd-geo-btn" id="addrGeo">📍 Use my current location</button>
+              <small id="addrGeoStatus" class="fd-hint"></small>
+              <label class="check"><input type="checkbox" id="addrDefault"> Make this my default address</label>
+              <div class="addr-actions"><button class="primary-btn" type="submit">Save address</button><button class="btn-outline" type="button" id="addrCancel">Cancel</button></div>
+            </form>
+          </section>
+          <section class="white-panel">
+            <h2>Account Information</h2>
+            <div class="info-line"><span>Customer ID</span><strong id="profileId">—</strong></div>
+            <div class="info-line"><span>Account Type</span><strong>Customer</strong></div>
+            <div class="info-line"><span>City</span><strong id="profileCity">—</strong></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="v-notifications" class="customer-view" hidden>
+        <div class="page-heading">
+          <div><h1>Notifications</h1><p>View your latest updates and alerts.</p></div>
+        </div>
+        <section class="customer-hero compact-hero">
+          <div class="hero-copy">
+            <span class="hero-kicker">NOTIFICATION CENTER</span>
+            <h2>Stay in the<br>Know!</h2>
+            <p>Important updates about your orders and account.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">🔔</div>
+        </section>
+        <div class="summary-grid">
+          <div class="summary-card"><span>Total Notifications</span><strong id="totalNotifications">—</strong></div>
+          <div class="summary-card"><span>Unread Notifications</span><strong id="unreadNotifications">—</strong></div>
+          <div class="summary-card"><span>Read Notifications</span><strong id="readNotifications">—</strong></div>
+        </div>
+        <section class="content-section white-panel">
+          <h2>All Notifications</h2>
+          <button id="panelNotificationReadAll" class="btn-sm" type="button" hidden>Mark all as read</button>
+          <p id="panelNotificationStatus" role="status">Loading notifications…</p>
+          <div id="panelNotificationList"></div>
+        </section>
+      </section>
+
+      <!-- HELP & SUPPORT -->
+      <section id="v-support" class="customer-view" hidden>
+        <div class="page-heading">
+          <div><h1>Help &amp; Support</h1><p>Raise a request and our admin team will reply to you here.</p></div>
+        </div>
+        <div id="supportMount"></div>
+      </section>
+
+      <footer class="customer-footer"><a class="fd-brand" href="/customer/"><img class="fd-logo" src="/foodie-logo.svg" alt="" width="28" height="28">foodie</a><span>© 2026 Foodie. Good food. Good people. Good moments.</span></footer>
+    </div>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="/invoice-preview.js"></script>
+  <script src="/foodie-location.js"></script>
+  <script src="/panel-notifications.js"></script><script src="/panel-support.js"></script><script src="home.js"></script>
+</body>
+</html>
