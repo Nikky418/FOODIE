@@ -1,6 +1,6 @@
 :root {
-  --accent: #c8421c;
-  --accent-dark: #9f3315;
+  --accent: #f26a0f;
+  --accent-dark: #d9570a;
   --ink: #1e2a24;
   --muted: #4f5c54;
   --field: #f3f5f2;
@@ -129,7 +129,7 @@ body.app-body.customer-shell {
   display: flex;
   min-height: 100vh;
   margin: 0;
-  background: #f1f0f7;
+  background: #fff1e6;
   color: #252333;
   font-family: Inter, sans-serif;
 }
@@ -295,7 +295,7 @@ body.app-body.customer-shell {
 .top-icon, .top-profile {
   border: 0;
   cursor: pointer;
-  background: #f5f3f8;
+  background: #fff8f2;
   color: #393545;
 }
 
@@ -846,3 +846,28 @@ body.app-body.customer-shell {
 /* support badge in the menu */
 .nav-badge{margin-left:auto;background:#e53935;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
 .nav-badge[hidden]{display:none}
+
+/* ---- saved addresses (profile + checkout) */
+.address-panel { grid-column: 1 / -1; }
+.address-list { display: grid; gap: 10px; margin: 14px 0 6px; }
+.address-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #f1e2d5; border-radius: 14px; background: #fffdfb; }
+.address-card.is-default { border-color: #f26a0f; background: #fff6ee; }
+.addr-pin { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #fff1e6; font-size: 19px; }
+.addr-body { flex: 1; min-width: 0; }
+.addr-body strong { font-size: 13px; color: #2b1d16; }
+.addr-body p { margin: 4px 0 0; color: #7a6a60; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.addr-default { margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: #f26a0f; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+.addr-btns { display: flex; gap: 14px; flex: none; }
+.text-action.danger { color: #c62f2f; }
+.address-empty { margin: 8px 0; }
+.address-form { margin-top: 18px; padding-top: 18px; border-top: 1px dashed #f1e2d5; }
+.address-form h3 { margin: 0 0 4px; font-size: 14px; }
+.addr-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+.addr-row select { width: 100%; height: 44px; margin-top: 2px; padding: 0 10px; border: 1.5px solid #ecd9c8; border-radius: 10px; background: #fffdfb; font: 500 14px Inter, sans-serif; }
+.addr-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+.addr-actions .fd-hint { flex: 1; min-width: 120px; margin: 0; }
+.saved-addr { display: grid; gap: 8px; margin: 8px 0 10px; }
+.addr-chip { display: grid; gap: 3px; text-align: left; padding: 10px 12px; border: 1.5px solid #f1e2d5; border-radius: 12px; background: #fff; cursor: pointer; font-family: inherit; }
+.addr-chip b { font-size: 12px; color: #2b1d16; } .addr-chip span { font-size: 12px; color: #7a6a60; line-height: 1.4; }
+.addr-chip:hover { border-color: #f6b98a; } .addr-chip.on { border-color: #f26a0f; background: #fff6ee; box-shadow: 0 0 0 3px rgba(242, 106, 15, .12); }
+@media (max-width: 640px) { .addr-row { grid-template-columns: 1fr; } .address-card { flex-wrap: wrap; } .addr-btns { width: 100%; justify-content: flex-end; } }

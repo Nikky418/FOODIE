@@ -2,11 +2,12 @@ import json
 from datetime import datetime, timezone
 
 from flask import Blueprint, g, jsonify, request
+from sqlalchemy.exc import IntegrityError
 
 from auth import err, require_role, clean_phone
 from models import Order, RiderReview, RiderPreference, db, iso, now, notify_panel
 
-from bonus import bonus_summary, milestone_amount, EVERY
+from bonus import bonus_for_delivery, bonus_summary
 from review_feed import review_feed
 
 bp = Blueprint("rider", __name__, url_prefix="/api/rider")
@@ -24,7 +25,9 @@ def prefs_for(rider_id):
         db.session.add(pref)
         try:
             db.session.commit()
-        except Exception:          # parallel first-load requests: another one created it
+        except IntegrityError:
+            # The dashboard loads /me and /preferences at the same time on a rider's first visit;
+            # the other request created the row first, so just use that one.
             db.session.rollback()
             pref = RiderPreference.query.filter_by(rider_id=rider_id).first()
     return pref
@@ -44,12 +47,13 @@ def me():
     r = g.user
     done = Order.query.filter_by(rider_id=r.id, status="Delivered").all()
     pref = prefs_for(r.id)
-    b = bonus_summary(len(done))
-    return jsonify({"id": r.id, "name": r.name, "email": r.email, "phone": r.phone, **b,
+    delivery_pay = sum(o.pay or 0 for o in done)
+    bonus = bonus_summary(len(done))
+    return jsonify({"id": r.id, "name": r.name, "email": r.email, "phone": r.phone,
                     "vehicle": r.vehicle, "vehicle_number": r.vehicle_number, "licence_number": r.licence_number,
                     "city": r.city, "status": r.status, "reject_reason": r.reject_reason,
-                    "deliveries": len(done), "base_earnings": sum(o.pay or 0 for o in done),
-                    "earnings": sum(o.pay or 0 for o in done) + b["bonus_earnings"],
+                    "deliveries": len(done), "delivery_earnings": delivery_pay,
+                    "earnings": delivery_pay + bonus["bonus_earnings"], **bonus,
                     "is_online": pref.is_online, "areas": json.loads(pref.areas_json or "[]")})
 
 
@@ -182,9 +186,12 @@ def deliver(oid):
     notify_panel("customer", o.customer_id, "Order delivered", f"Order #FO{oid} has been delivered.")
     notify_panel("seller", o.seller_id, "Order delivered", f"The rider delivered order #FO{oid}.")
     notify_panel("rider", g.user.id, "Delivery completed", f"You delivered order #FO{oid}. Delivery earnings: ₹{pay}.")
-    total = Order.query.filter_by(rider_id=g.user.id, status="Delivered").count()   # the UPDATE above is already in this transaction
-    if total % EVERY == 0:
+
+    # Every 5th delivery earns a bonus (₹50, then ₹30, then ₹30, then the cycle restarts) - see bonus.py
+    completed = Order.query.filter_by(rider_id=g.user.id, status="Delivered").count()
+    bonus = bonus_for_delivery(completed)
+    if bonus:
         notify_panel("rider", g.user.id, "Bonus unlocked 🎉",
-                     f"{total} deliveries done - you earned a ₹{milestone_amount(total // EVERY)} bonus!")
+                     f"You completed {completed} deliveries and earned a ₹{bonus} bonus.")
     db.session.commit()
     return jsonify(job_json(o))

@@ -132,11 +132,10 @@ def register_rider():
         return err("Password must be at least 8 characters", 422)
     if password != request.form.get("confirm_password"):
         return err("Passwords don't match", 422)
-    if vehicle not in ("Bike", "Scooter", "Cycle", "Van"):
+    if vehicle not in ("Bike", "Scooter", "Van"):
         return err("Select a vehicle", 422)
-    is_cycle = vehicle == "Cycle"
     lic, vno = f("licence_number").upper(), f("vehicle_number").upper()
-    if not is_cycle and (len(lic) < 5 or len(vno) < 4):
+    if len(lic) < 5 or len(vno) < 4:
         return err("Enter your licence number and vehicle number", 422)
     problem = email_problem(email, "rider")
     if problem:
@@ -144,17 +143,17 @@ def register_rider():
     if Rider.query.filter(or_(Rider.email == email, Rider.phone == phone)).first():
         return err("This email or phone number is already registered", 409)
     aadhaar, photo, licence = (request.files.get(k) for k in ("aadhaar", "photo", "licence"))
-    if not aadhaar or not photo or (not is_cycle and not licence):
+    if not aadhaar or not photo or not licence:
         return err("Please upload all required documents", 422)
     try:
         a = save_upload(aadhaar, "aadhaar", "riders")
         p = save_upload(photo, "photo", "riders", images_only=True)
-        l = save_upload(licence, "licence", "riders") if (licence and not is_cycle) else None
+        l = save_upload(licence, "licence", "riders")
     except UploadError as e:
         return err(str(e), 422)
     r = Rider(name=name, email=email, phone=phone, city=city,
               password_hash=generate_password_hash(password), vehicle=vehicle,
-              licence_number=None if is_cycle else lic, vehicle_number=None if is_cycle else vno,
+              licence_number=lic, vehicle_number=vno,
               aadhaar_path=a, photo_path=p, licence_path=l)
     db.session.add(r)
     notify("rider", "New rider application", f"{name} ({vehicle}, {city or 'city n/a'}) applied to join",

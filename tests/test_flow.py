@@ -369,6 +369,8 @@ def test_full_flow(monkeypatch):
     assert c.get(customer_invoice_url).status_code == 401
     history = c.get("/api/customer/orders", headers=cu)
     assert next(order for order in history.json if order["id"] == oid)["has_invoice"] is True
+    # the Reorder button needs to know which restaurant an old order came from
+    assert next(order for order in history.json if order["id"] == oid)["seller_id"]
 
     with c.application.app_context():
         assert db.session.get(Invoice, oid) is not None

@@ -24,7 +24,7 @@ body {
     gap: 16px;
     padding: 18px 4%;
     margin: 0 0 28px;
-    background: #29221e;
+    background: linear-gradient(100deg, #ff8a3d, #f26a0f 60%, #d9570a);
     color: #fff;
     border-radius: 0 0 16px 16px;
 }

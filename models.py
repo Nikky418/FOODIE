@@ -48,6 +48,17 @@ class Customer(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=now)
 
 
+class CustomerAddress(db.Model):
+    """Saved delivery addresses, managed from the customer's Profile page."""
+    __tablename__ = "customer_addresses"
+    id = db.Column(db.Integer, primary_key=True)
+    customer_id = db.Column(db.Integer, db.ForeignKey("customers.id"), nullable=False, index=True)
+    label = db.Column(db.String(20), default="Home", nullable=False)
+    address = db.Column(db.String(300), nullable=False)
+    is_default = db.Column(db.Boolean, default=False, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=now)
+
+
 class Seller(db.Model):
     """One row = one owner + their restaurant (matches the 3-step seller form)."""
     __tablename__ = "sellers"
@@ -359,18 +370,3 @@ class PasswordReset(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=now, nullable=False)
     expires_at = db.Column(db.DateTime(timezone=True), nullable=False)
     used_at = db.Column(db.DateTime(timezone=True))
-
-
-class CustomerAddress(db.Model):
-    """Saved delivery addresses, managed from the customer's profile and picked at checkout."""
-    __tablename__ = "customer_addresses"
-    id = db.Column(db.Integer, primary_key=True)
-    customer_id = db.Column(db.Integer, db.ForeignKey("customers.id", ondelete="CASCADE"), nullable=False, index=True)
-    label = db.Column(db.String(30), default="Home", nullable=False)       # Home / Work / Other / free text
-    address = db.Column(db.String(300), nullable=False)
-    city = db.Column(db.String(100), default="")
-    pin = db.Column(db.String(10), default="")
-    lat = db.Column(db.Float)
-    lng = db.Column(db.Float)
-    is_default = db.Column(db.Boolean, default=False, nullable=False)
-    created_at = db.Column(db.DateTime(timezone=True), default=now, nullable=False)

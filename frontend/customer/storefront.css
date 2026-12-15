@@ -1,0 +1,21 @@
+/* Customer panel accent -> Foodie orange, so it matches the main page and the other panels. */
+.customer-shell { --fd-red: #f26a0f; --fd-line: #e3e0ea; }
+.customer-brand .brand-mark { background: #f26a0f; }
+.customer-nav button.on { background: linear-gradient(100deg, #ff8b2c, #f26a0f); }
+.customer-hero { background: linear-gradient(110deg, #ff8b2c, #f26a0f 70%, #d9570a); box-shadow: 0 8px 22px #f26a0f25; }
+.customer-shell .btn-sm, .customer-shell .btn, .customer-shell .primary-btn { background: #f26a0f; }
+.customer-shell .btn:hover, .customer-shell .btn-sm:hover, .customer-shell .primary-btn:hover { background: #d9570a; }
+.customer-shell .btn-sm.no { background: #fdecea; color: #b3261e; }
+.customer-shell .r-card:hover { border-color: #f26a0f; }
+.customer-shell a { color: #f26a0f; }
+.customer-topbar .fd-btn { color: #fff; }
+.customer-nav button[hidden], .customer-topbar [hidden] { display: none !important; }
+.customer-topbar .fd-loc { background: #fff; color: #262333; border-color: #e1deea; }
+.customer-nav #signinSide { color: #fff; }
+.fd-hint { font-size: 12px; color: #6b6878; }
+.fd-hint.bad { color: #b3261e; }
+.fd-geo-btn { color: #f26a0f; }
+.customer-shell .hero-btn, .customer-shell .hero-btn:hover { background: #fff; color: #d9570a; }
+.customer-shell .customer-nav button.on { color: #fff; }
+.customer-shell .primary-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; margin-top: 18px; border: 0; border-radius: 12px; color: #fff; font: 700 14px Inter, sans-serif; cursor: pointer; box-shadow: 0 8px 18px rgba(242, 106, 15, .25); }
+.customer-shell .address-form .primary-btn { margin-top: 0; margin-left: auto; }

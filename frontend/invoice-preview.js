@@ -33,6 +33,10 @@ async function openInvoicePreview(loadInvoice) {
           body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto;
                  max-width: 42rem; padding: 0 1rem; color: #171717; }
           h1, h2, h3 { margin: 0; }
+          * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .brand-id { display: flex; align-items: center; gap: .75rem; }
+          .brand-id .logo { width: 3.25rem; height: 3.25rem; flex: none; }
+          .brand-id p { color: #6b5a4e; }
           .brand { display: flex; justify-content: space-between; align-items: center;
                    gap: 1rem; border-bottom: 2px solid #e76a13; padding: .75rem 0; }
           .brand h1 { color: #b74500; font-size: 2rem; }
@@ -66,7 +70,7 @@ async function openInvoicePreview(loadInvoice) {
       <body>
         ${packing ? `
           <header class="brand">
-            <div style="display:flex;align-items:center;gap:12px"><svg width="52" height="52" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Foodie"><defs><linearGradient id="gi" x1="8" y1="2" x2="56" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFA24A"/><stop offset="1" stop-color="#EE5A0C"/></linearGradient></defs><rect width="64" height="64" rx="20" fill="url(#gi)"/><path d="M20 38a9 9 0 0 1 2-17.6 10 10 0 0 1 20 0A9 9 0 0 1 44 38z" fill="#fff"/><rect x="20" y="40" width="24" height="8" rx="3" fill="#fff"/><path d="M26 28v8M32 26v10M38 28v8" stroke="#F26A1B" stroke-width="2.4" stroke-linecap="round"/><rect x="20" y="51" width="24" height="3" rx="1.5" fill="#fff" opacity=".6"/></svg><div><h1>foodie</h1><p>Good Food. Good Mood.</p></div></div>
+            <div class="brand-id"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Foodie"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#F26A0F"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M17.5 17c-2.2-2.4 2.2-4.2 0-7.4"/><path d="M24 17c-2.2-2.4 2.2-4.2 0-7.4"/><path d="M30.5 17c-2.2-2.4 2.2-4.2 0-7.4"/></g><rect x="9" y="22" width="30" height="3.4" rx="1.7" fill="#fff"/><path d="M11.5 27.2h25c0 7.4-5.6 12.3-12.5 12.3S11.5 34.6 11.5 27.2z" fill="#fff"/></svg><div><h1>FOODIE</h1><p>Good Food. Good Mood.</p></div></div>
             <div class="invoice-number"><strong>Invoice</strong><br>${escapeText(invoice.number)}</div>
           </header>
           <div class="summary">
@@ -84,10 +88,8 @@ async function openInvoicePreview(loadInvoice) {
             <p>${packing.rating_count ? `${Number(packing.rating).toFixed(1)} ★ (${Number(packing.rating_count)} ratings)` : "No ratings yet"}</p>
           </section>
         ` : `
-        <header class="brand">
-          <div style="display:flex;align-items:center;gap:12px"><svg width="52" height="52" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Foodie"><defs><linearGradient id="gi" x1="8" y1="2" x2="56" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFA24A"/><stop offset="1" stop-color="#EE5A0C"/></linearGradient></defs><rect width="64" height="64" rx="20" fill="url(#gi)"/><path d="M20 38a9 9 0 0 1 2-17.6 10 10 0 0 1 20 0A9 9 0 0 1 44 38z" fill="#fff"/><rect x="20" y="40" width="24" height="8" rx="3" fill="#fff"/><path d="M26 28v8M32 26v10M38 28v8" stroke="#F26A1B" stroke-width="2.4" stroke-linecap="round"/><rect x="20" y="51" width="24" height="3" rx="1.5" fill="#fff" opacity=".6"/></svg><div><h1>foodie</h1><p>Good Food. Good Mood.</p></div></div>
-          <div class="invoice-number"><strong>Invoice</strong><br>${escapeText(invoice.number)}</div>
-        </header>
+        <div class="brand-id"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Foodie"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#F26A0F"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M17.5 17c-2.2-2.4 2.2-4.2 0-7.4"/><path d="M24 17c-2.2-2.4 2.2-4.2 0-7.4"/><path d="M30.5 17c-2.2-2.4 2.2-4.2 0-7.4"/></g><rect x="9" y="22" width="30" height="3.4" rx="1.7" fill="#fff"/><path d="M11.5 27.2h25c0 7.4-5.6 12.3-12.5 12.3S11.5 34.6 11.5 27.2z" fill="#fff"/></svg><h1>FOODIE</h1></div>
+        <h2>Invoice ${escapeText(invoice.number)}</h2>
         <p><strong>${escapeText(invoice.restaurant)}</strong></p>
         ${invoice.restaurant_address ? `<p>${escapeText(invoice.restaurant_address)}</p>` : ""}
         <p>Order ${escapeText(invoice.order_code)} · Issued ${escapeText(new Date(invoice.issued_at).toLocaleString("en-IN"))}</p>

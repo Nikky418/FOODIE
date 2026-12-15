@@ -73,26 +73,33 @@ function renderStats() {
   $('#statEarnings').textContent = money(todayPay);
   $('#statActive').textContent = active;
   $('#earnToday').textContent = money(todayPay);
-  $('#earnTotal').textContent = money(rider.earnings);
+  $('#earnTotal').textContent = money(rider.delivery_earnings ?? rider.earnings);
   $('#earnCount').textContent = rider.deliveries;
   $('#earnAverage').textContent = money(
-    rider.deliveries ? Math.round(rider.earnings / rider.deliveries) : 0
+    rider.deliveries ? Math.round((rider.delivery_earnings ?? rider.earnings) / rider.deliveries) : 0
   );
 
   $('#earnBonus').textContent = money(rider.bonus_earnings);
   const remaining = rider.orders_to_bonus;
   $('#earnNextBonus').textContent =
     `Next bonus: ${money(rider.next_bonus)} after ${remaining} more ${remaining === 1 ? 'delivery' : 'deliveries'}`;
+  renderBonusPlan();
+}
 
-  // bonus card: progress dots toward the next 5 deliveries + where we are on the 50 / 80 / 110 ladder
-  $('#bonusNext').textContent = money(rider.next_bonus);
-  $('#bonusLine').textContent =
-    `${remaining} more ${remaining === 1 ? 'delivery' : 'deliveries'} to earn ${money(rider.next_bonus)}. Bonuses so far: ${money(rider.bonus_earnings)}.`;
-  $('#bonusDots').innerHTML = Array.from({ length: rider.bonus_every }, (_, i) =>
-    `<i class="${i < rider.bonus_progress ? 'on' : ''}"></i>`).join('');
-  const step = rider.bonus_count % rider.bonus_cycle.length;
-  document.querySelectorAll('#bonusLadder li').forEach(li =>
-    li.classList.toggle('next', Number(li.dataset.step) === step));
+// 5 deliveries = ₹50, next 5 = +₹30 (₹80 in the cycle), next 5 = +₹30 (₹110 in the cycle), then it restarts.
+function renderBonusPlan() {
+  const steps = rider.bonus_steps || [50, 30, 30];
+  const done = rider.cycle_progress || 0;
+  const cycle = rider.cycle_orders || steps.length * 5;
+  let running = 0;
+  $('#bonusCycleLabel').textContent = `${done} / ${cycle} deliveries`;
+  $('#bonusBarFill').style.width = `${Math.min(100, (done / cycle) * 100)}%`;
+  $('#bonusSteps').innerHTML = steps.map((amount, i) => {
+    running += amount;
+    const reached = done >= (i + 1) * 5;
+    return `<li class="${reached ? 'reached' : ''}"><b>${reached ? '✓' : (i + 1) * 5}</b>
+      <div><strong>${i + 1 === 1 ? 'First' : 'Next'} 5 deliveries</strong><span>+${money(amount)} · ${money(running)} total this cycle</span></div></li>`;
+  }).join('');
 }
 
 async function refresh() {

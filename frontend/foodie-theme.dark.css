@@ -1,0 +1,15 @@
+/* Dark theme (orange + black) for foodie-theme.css: generated from that stylesheet. Loaded only by pages that load foodie-theme.css. */
+:root[data-theme="dark"] .fd-header{background:rgba(20,20,22,.92) !important}
+:root[data-theme="dark"] .fd-btn.ghost{background:#121212 !important;border-color:#4f4239 !important}
+:root[data-theme="dark"] .fd-field label{color:#cbc1ba !important}
+:root[data-theme="dark"] .fd-input{border:1px solid #483c34 !important;background:#151413 !important}
+:root[data-theme="dark"] .fd-input:focus{background:#121212 !important}
+:root[data-theme="dark"] .fd-hint.bad{color:#e9a4a4 !important}
+:root[data-theme="dark"] .fd-alert{background:#231716 !important;color:#e6817a !important;border:1px solid #473b33 !important}
+:root[data-theme="dark"] .fd-alert.ok{background:#1a251f !important;color:#4bde90 !important;border-color:#4c4037 !important}
+:root[data-theme="dark"] .fd-auth-page{background:#121212 !important}
+:root[data-theme="dark"] .fd-side.admin{background:linear-gradient(150deg, #0e0c0b 0%, #13110f 55%, #f26a0f 140%) !important}
+:root[data-theme="dark"] .fd-auth-main{background:#181614 !important}
+:root[data-theme="dark"] .fd-auth{background:radial-gradient(700px 360px at 85% -10%, rgba(242, 106, 15, .14), transparent 70%), #181614 !important}
+:root[data-theme="dark"] .fd-auth-card{background:#121212 !important}
+:root[data-theme="dark"] .fd-loc{border:1px solid var(--fd-line, #3c3c3c) !important;background:#121212 !important}

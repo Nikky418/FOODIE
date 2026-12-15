@@ -1,21 +1,24 @@
-/* Foodie shared theme - orange & white. Used by the main page, sign-in / forgot-password pages and the shared widgets. */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+/* Foodie shared theme: ORANGE + WHITE. Used by the main website, the customer sign-in / register pages,
+   forgot-password and the Admin panel. Every other panel loads brand.css for the same colours + logo. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --fd-bg: #fff8f1;
-  --fd-bg-2: #ffffff;
+  --fd-bg: #ffffff;
+  --fd-bg-2: #fff8f2;
   --fd-card: #ffffff;
-  --fd-card-2: #fff3e8;
-  --fd-line: #f1e2d4;
-  --fd-text: #2a2019;
-  --fd-muted: #7b6e64;
-  --fd-brand: #f26a1b;
-  --fd-brand-d: #d95a10;
-  --fd-brand-soft: rgba(242, 106, 27, .1);
-  --fd-brand-2: #ff9a3d;
-  --fd-green: #1f9d55;
+  --fd-card-2: #fff3ea;
+  --fd-line: #f1e2d5;
+  --fd-text: #2b1d16;
+  --fd-muted: #7a6a60;
+  --fd-orange: #f26a0f;
+  --fd-orange-d: #d9570a;
+  --fd-orange-soft: #fff1e6;
+  /* legacy names kept so older rules keep working: they now point at the orange brand colour */
+  --fd-red: var(--fd-orange);
+  --fd-red-d: var(--fd-orange-d);
+  --fd-red-soft: var(--fd-orange-soft);
+  --fd-green: #1e9e5a;
   --fd-amber: #f5a524;
-  --fd-danger: #d93025;
   --fd-radius: 14px;
   --fd-shadow: 0 18px 50px rgba(120, 60, 10, .12);
   --fd-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -27,68 +30,99 @@
 .fd-body a { color: inherit; }
 .fd-wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
 
-/* ---- the one Foodie logo (same SVG on every page) */
-.fd-logo { width: 34px; height: 34px; border-radius: 10px; flex: none; display: block; object-fit: contain; }
-img.brand-icon.fd-logo, img.logo.fd-logo { width: 38px; height: 38px; padding: 0; background: none; border-radius: 11px; box-shadow: none; }
-.fd-brand { display: inline-flex; align-items: center; gap: 10px; font: 800 22px var(--fd-display); letter-spacing: -.6px; text-decoration: none; color: var(--fd-text); }
-.fd-brand b { color: var(--fd-brand); font-weight: 800; }
-
+/* ---- header */
 .fd-header { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--fd-line); }
 .fd-header .fd-wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
-.fd-nav { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
-.fd-nav a { text-decoration: none; color: var(--fd-muted); padding: 8px 12px; border-radius: 99px; transition: color .15s, background .15s; }
-.fd-nav a:hover { color: var(--fd-brand-d); background: var(--fd-brand-soft); }
-.fd-nav a.fd-btn { color: #fff; padding: 0 18px; }
-.fd-nav a.fd-btn.ghost { color: var(--fd-text); }
+.fd-nav { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.fd-nav a { text-decoration: none; color: var(--fd-muted); padding: 8px 14px; border-radius: 99px; transition: color .15s, background .15s; }
+.fd-nav a:hover { color: var(--fd-orange-d); background: var(--fd-orange-soft); }
+.fd-nav a.fd-btn { color: #fff; padding: 0 20px; }
+.fd-nav a.fd-btn.ghost { color: var(--fd-orange-d); }
 
 /* ---- buttons */
-.fd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1.5px solid transparent; background: linear-gradient(135deg, var(--fd-brand-2), var(--fd-brand)); color: #fff; font: 700 14px var(--fd-font); text-decoration: none; cursor: pointer; transition: box-shadow .15s, transform .1s, border-color .15s, background .15s; box-shadow: 0 8px 20px rgba(242, 106, 27, .28); }
-.fd-btn:hover { box-shadow: 0 10px 26px rgba(242, 106, 27, .4); }
+.fd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 12px; border: 1px solid transparent; background: var(--fd-orange); color: #fff; font: 700 14px var(--fd-font); text-decoration: none; cursor: pointer; transition: background .15s, transform .1s, box-shadow .15s, border-color .15s; box-shadow: 0 8px 18px rgba(242, 106, 15, .25); }
+.fd-btn:hover { background: var(--fd-orange-d); }
 .fd-btn:active { transform: scale(.98); }
-.fd-btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
-.fd-btn.ghost { background: #fff; border-color: var(--fd-line); color: var(--fd-text); box-shadow: none; }
-.fd-btn.ghost:hover { border-color: var(--fd-brand); color: var(--fd-brand-d); background: var(--fd-brand-soft); }
+.fd-btn:disabled { opacity: .55; cursor: not-allowed; }
+.fd-btn.ghost { background: #fff; border-color: #f3c9a8; color: var(--fd-orange-d); box-shadow: none; }
+.fd-btn.ghost:hover { border-color: var(--fd-orange); background: var(--fd-orange-soft); }
 .fd-btn.block { width: 100%; }
-.fd-btn.sm { min-height: 36px; padding: 0 16px; font-size: 13px; }
-.fd-link { background: none; border: 0; padding: 0; color: var(--fd-brand-d); font: 600 13px var(--fd-font); cursor: pointer; text-decoration: none; }
+.fd-btn.sm { min-height: 36px; padding: 0 16px; font-size: 13px; border-radius: 10px; }
+.fd-link { background: none; border: 0; padding: 0; color: var(--fd-orange-d); font: 600 13px var(--fd-font); cursor: pointer; text-decoration: none; }
 .fd-link:hover { text-decoration: underline; }
-.fd-body :focus-visible { outline: 2px solid var(--fd-brand); outline-offset: 2px; }
+.fd-body :focus-visible { outline: 2px solid var(--fd-orange); outline-offset: 2px; }
 
 /* ---- forms */
-.fd-field { display: grid; gap: 6px; margin-bottom: 16px; }
-.fd-field label { font-size: 13px; font-weight: 600; color: var(--fd-text); }
-.fd-input { width: 100%; min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--fd-line); background: #fff; color: var(--fd-text); font: 500 15px var(--fd-font); transition: border-color .15s, box-shadow .15s; }
-.fd-input::placeholder { color: #b3a79c; }
-.fd-input:focus { outline: 0; border-color: var(--fd-brand); box-shadow: 0 0 0 4px var(--fd-brand-soft); }
+.fd-field { display: grid; gap: 6px; margin-bottom: 14px; }
+.fd-field label { font-size: 12px; font-weight: 700; color: #5d4d43; letter-spacing: .2px; }
+.fd-input { width: 100%; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid #ecd9c8; background: #fffdfb; color: var(--fd-text); font: 500 14px var(--fd-font); transition: border-color .15s, box-shadow .15s; }
+.fd-input::placeholder { color: #b3a399; }
+.fd-input:focus { outline: 0; border-color: var(--fd-orange); box-shadow: 0 0 0 4px rgba(242, 106, 15, .14); background: #fff; }
+.fd-input.bad { border-color: #d93c3c; }
 .fd-hint { min-height: 16px; font-size: 12px; color: var(--fd-muted); }
-.fd-hint.bad { color: var(--fd-danger); }
+.fd-hint.bad { color: #c62f2f; }
 .fd-hint.ok { color: var(--fd-green); }
-.fd-alert { padding: 11px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; margin-bottom: 14px; background: #fdecea; color: #a3261c; border: 1px solid #f6c8c3; }
-.fd-alert.ok { background: #e8f7ee; color: #17703d; border-color: #bfe6cf; }
+.fd-alert { padding: 11px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; margin-bottom: 14px; background: #fdecea; color: #a8281f; border: 1px solid #f6c7c2; }
+.fd-alert.ok { background: #e8f7ef; color: #167a45; border-color: #bfe6cf; }
 .fd-alert[hidden] { display: none; }
 .fd-pw { position: relative; }
-.fd-pw .fd-input { padding-right: 66px; }
-.fd-pw button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--fd-brand-d); font: 700 12px var(--fd-font); cursor: pointer; padding: 6px 8px; }
-.fd-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -4px 0 16px; }
+.fd-pw .fd-input { padding-right: 62px; }
+.fd-pw button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--fd-orange-d); font: 700 12px var(--fd-font); cursor: pointer; padding: 6px 8px; }
 
-/* ---- simple centred auth card (forgot password) */
-.fd-auth { min-height: calc(100vh - 70px); display: grid; place-items: center; padding: 32px 16px; background: radial-gradient(800px 380px at 85% -10%, rgba(255, 154, 61, .22), transparent 70%), var(--fd-bg); }
-.fd-auth-card { width: min(440px, 100%); background: #fff; border: 1px solid var(--fd-line); border-radius: 22px; padding: 34px 30px; box-shadow: var(--fd-shadow); }
-.fd-auth-card h1 { margin: 0 0 6px; font: 800 27px/1.15 var(--fd-display); letter-spacing: -.6px; }
-.fd-auth-card h1 em { color: var(--fd-brand); font-style: normal; }
+/* ---- sign-in pages: split screen. Each panel gets its own side artwork via .fd-side.<role> */
+.fd-auth-page { min-height: 100vh; display: grid; grid-template-columns: minmax(320px, 44%) 1fr; background: #fff; }
+.fd-side { position: relative; overflow: hidden; color: #fff; padding: 40px clamp(26px, 5vw, 64px); display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(150deg, #ff8a3d 0%, #f26a0f 55%, #d9570a 100%); }
+.fd-side::before, .fd-side::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .10); }
+.fd-side::before { width: 420px; height: 420px; right: -150px; top: -120px; }
+.fd-side::after { width: 300px; height: 300px; left: -110px; bottom: -100px; }
+.fd-side > * { position: relative; z-index: 1; }
+.fd-side .badge { display: inline-flex; align-items: center; gap: 8px; width: max-content; padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, .2); font: 700 12px var(--fd-font); letter-spacing: .6px; text-transform: uppercase; }
+.fd-side h2 { margin: 18px 0 12px; font: 800 clamp(28px, 3.4vw, 42px)/1.1 var(--fd-display); letter-spacing: -1.2px; }
+.fd-side p.lead { margin: 0; max-width: 420px; font-size: 15px; line-height: 1.7; color: rgba(255, 255, 255, .92); }
+.fd-side ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 12px; }
+.fd-side li { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+.fd-side li i { flex: none; width: 30px; height: 30px; border-radius: 10px; background: rgba(255, 255, 255, .22); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+.fd-side .side-foot { font-size: 12px; color: rgba(255, 255, 255, .8); }
+.fd-side .side-art { position: absolute; right: -10px; bottom: 36px; font-size: 150px; line-height: 1; opacity: .16; z-index: 0; }
+.fd-side.seller { background: linear-gradient(150deg, #ffb066 0%, #f58220 50%, #c9560b 100%); }
+.fd-side.rider { background: linear-gradient(150deg, #ff9a4d 0%, #f26a0f 45%, #b84a06 100%); }
+.fd-side.admin { background: linear-gradient(150deg, #2b1d16 0%, #4a2c19 55%, #f26a0f 140%); }
+.fd-auth-main { display: grid; place-items: center; padding: 32px 20px; background: #fffaf6; }
+.fd-auth-main .mobile-logo { display: none; }
+
+/* ---- auth card */
+.fd-auth { min-height: calc(100vh - 70px); display: grid; place-items: center; padding: 32px 16px; background: radial-gradient(700px 360px at 85% -10%, rgba(242, 106, 15, .14), transparent 70%), #fffaf6; }
+.fd-auth-card { width: min(450px, 100%); background: #fff; border: 1px solid var(--fd-line); border-radius: 22px; padding: 34px 32px; box-shadow: var(--fd-shadow); }
+.fd-auth-card h1 { margin: 6px 0 6px; font: 800 28px/1.15 var(--fd-display); letter-spacing: -.8px; }
+.fd-auth-card h1 em { color: var(--fd-orange); font-style: normal; }
 .fd-auth-card .sub { margin: 0 0 22px; color: var(--fd-muted); font-size: 14px; line-height: 1.6; }
 .fd-auth-foot { margin: 18px 0 0; text-align: center; color: var(--fd-muted); font-size: 13px; }
-.fd-auth-foot a { color: var(--fd-brand-d); font-weight: 700; text-decoration: none; }
+.fd-auth-foot a { color: var(--fd-orange-d); font-weight: 700; text-decoration: none; }
+.fd-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -4px 0 16px; }
 
 /* ---- location chip (all panels) */
-.fd-loc { display: inline-flex; align-items: center; gap: 7px; max-width: 260px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--fd-line, #eee); background: #fff; color: inherit; font: 600 12.5px var(--fd-font, inherit); cursor: pointer; }
-.fd-loc:hover { border-color: var(--fd-brand, #f26a1b); }
-.fd-loc svg { width: 15px; height: 15px; flex: none; color: var(--fd-brand, #f26a1b); }
+.fd-loc { display: inline-flex; align-items: center; gap: 7px; max-width: 260px; padding: 7px 12px; border-radius: 99px; border: 1px solid var(--fd-line, #ddd); background: #fff; color: inherit; font: 600 12px var(--fd-font, inherit); cursor: pointer; }
+.fd-loc:hover { border-color: var(--fd-orange); }
+.fd-loc svg { width: 14px; height: 14px; flex: none; color: var(--fd-orange); }
 .fd-loc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fd-loc.busy span { opacity: .6; }
-.fd-geo-btn { background: none; border: 0; padding: 0; color: var(--fd-brand-d, #d95a10); font: 700 12px var(--fd-font, inherit); cursor: pointer; }
+.fd-geo-btn { background: none; border: 0; padding: 0; color: var(--fd-orange-d); font: 600 12px var(--fd-font, inherit); cursor: pointer; }
 .fd-geo-btn:hover { text-decoration: underline; }
 .fd-geo-btn:disabled { opacity: .5; cursor: progress; }
 
-@media (max-width: 720px) { .fd-nav a:not(.fd-btn) { display: none; } .fd-auth-card { padding: 26px 20px; } }
+@media (max-width: 900px) {
+  .fd-auth-page { grid-template-columns: 1fr; }
+  .fd-side { min-height: 0; padding: 26px 24px 30px; }
+  .fd-side ul, .fd-side .side-foot, .fd-side .side-art { display: none; }
+  .fd-side h2 { font-size: 26px; margin-top: 14px; }
+}
+@media (max-width: 720px) {
+  .fd-nav a:not(.fd-btn) { display: none; }
+  .fd-auth-card { padding: 26px 20px; }
+}
 @media (prefers-reduced-motion: reduce) { .fd-body * { transition: none !important; animation: none !important; } }
+
+/* links styled as .fd-link must beat the generic `.fd-body a { color: inherit }` */
+.fd-body a.fd-link { color: var(--fd-orange-d); }
+.fd-body a.fd-btn { color: #fff; }
+.fd-body a.fd-btn.ghost { color: var(--fd-orange-d); }

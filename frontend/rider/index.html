@@ -4,14 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Foodie – Rider Registration</title>
-<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/brand.dark.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.dark.css">
+<script src="/foodie-theme-switch.js"></script>
+<link rel="stylesheet" href="/foodie-dark.css">
 </head>
 <body>
 <div class="shell">
   <aside>
-    <div class="brand"><img class="logo fd-logo" src="/foodie-logo.svg" alt=""><div><b>FOODIE</b><span>Rider Partner</span></div></div>
+    <div class="brand"><a class="fd-logo lg on-dark" href="/"><img src="/logo-mark.svg" alt=""><span>foodie</span></a></div>
+    <span class="role-badge">🛵 Delivery partner</span>
     <h2>Deliver happiness. Earn on your schedule.</h2>
     <p>Complete three quick steps to join the Foodie rider fleet. We review every application within 24 hours.</p>
     <ol class="steps" id="steps">
@@ -48,13 +54,11 @@
         <div class="vehicles" id="vehicles">
           <label class="veh"><input type="radio" name="veh" value="Bike" checked><span class="em">🏍️</span><span class="t">Bike</span></label>
           <label class="veh"><input type="radio" name="veh" value="Scooter"><span class="em">🛵</span><span class="t">Scooter</span></label>
-          <label class="veh"><input type="radio" name="veh" value="Cycle"><span class="em">🚲</span><span class="t">Cycle</span></label>
           <label class="veh"><input type="radio" name="veh" value="Van"><span class="em">🚐</span><span class="t">Van</span></label>
         </div>
         <div class="grid" style="margin-top:22px" id="vfields">
           <div class="f"><label for="lic">Licence number</label><input id="lic" type="text" placeholder="e.g. AP31 20240012345" style="text-transform:uppercase"><div class="msg">Enter your driving licence number.</div></div>
           <div class="f"><label for="vno">Vehicle number</label><input id="vno" type="text" placeholder="e.g. AP 07 AB 1234" style="text-transform:uppercase"><div class="msg">Enter your vehicle registration number.</div></div>
-          <p class="sub full" id="cycleNote" style="display:none">Cycle riders don’t need a licence or vehicle number. You can continue.</p>
         </div>
       </section>
 

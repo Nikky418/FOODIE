@@ -1,0 +1,3 @@
+/* Dark theme (orange + black) for style.css: generated from that stylesheet. Loaded only by pages that load style.css. */
+:root[data-theme="dark"] .alert{background:#211616 !important;border:1px solid #473b33 !important}
+:root[data-theme="dark"] .steps li.active{background:#121212 !important;color:#f9af83 !important}

@@ -1,0 +1,25 @@
+/* Foodie DARK theme = ORANGE + BLACK  (light theme = ORANGE + WHITE, which is the default in every panel).
+   Switched by <html data-theme="dark"> - set by /foodie-theme-switch.js (floating sun/moon button) and remembered in localStorage.
+   Part 1 = hand-tuned colour variables. Part 2 (GENERATED) = every hard-coded light colour in the panel stylesheets, darkened. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* shared (main site, sign-in pages, seller, customer) */
+  --fd-bg: #0b0b0c; --fd-bg-2: #111113; --fd-card: #161618; --fd-card-2: #1d1d20; --fd-line: #2c2c31;
+  --fd-text: #f5efe9; --fd-muted: #a79d95; --fd-orange-d: #ff8a3d; --fd-orange-soft: rgba(242, 106, 15, .16);
+  --fd-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+  --brand-d: #ff8a3d; --brand-soft: rgba(242, 106, 15, .16); --brand-ink: #f5efe9;
+  /* customer panel */
+  --ink: #f5efe9; --muted: #a79d95; --field: #17171a; --line: #2c2c31; --error: #ff7a6e;
+  /* rider dashboard */
+  --cream: #0b0b0c; --brown: #121214;
+  /* rider sign-in / registration */
+  --bg: #0b0b0c; --card: #151517; --brand-soft: rgba(242, 106, 15, .16); --side: #0b0b0c; --shadow: 0 18px 50px rgba(0, 0, 0, .55);
+}
+/* admin panel keeps its own variable set; give it the same black surfaces */
+html[data-theme=dark] { --bg: #0b0b0c; --card: #161618; --txt: #f5efe9; --mute: #a79d95; --line: #2c2c31; --side: #09090a; --side-2: #1d1d20; --side-txt: #f5efe9; }
+:root[data-theme="dark"] body { background-color: #0b0b0c; color: #f5efe9; }
+:root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { color-scheme: dark; }
+:root[data-theme="dark"] ::placeholder { color: #7d746d !important; opacity: 1; }
+:root[data-theme="dark"] .fd-logo img { box-shadow: 0 6px 14px rgba(242, 106, 15, .35); }
+
+

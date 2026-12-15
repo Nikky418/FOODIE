@@ -4,22 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FOODIE - Seller Portal</title>
-<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
 <link rel="stylesheet" href="seller-dashboard.css?v=photo-resize">
+<link rel="stylesheet" href="seller-dashboard.dark.css">
 <link rel="stylesheet" href="/panel-notifications.css">
+<link rel="stylesheet" href="/panel-notifications.dark.css">
 <link rel="stylesheet" href="/panel-support.css">
+<link rel="stylesheet" href="/panel-support.dark.css">
 <link rel="stylesheet" href="/foodie-theme.css">
+<link rel="stylesheet" href="/foodie-theme.dark.css">
 <style>.fd-loc{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35)}#locChip{display:inline-flex;margin-right:12px}@media(max-width:700px){#locChip .fd-loc{max-width:130px}}</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/brand.dark.css">
+<link rel="stylesheet" href="/panel-orange.css">
+<link rel="stylesheet" href="/panel-orange.dark.css">
+<script src="/foodie-theme-switch.js"></script>
+<link rel="stylesheet" href="/foodie-dark.css">
 </head>
 <body class="seller-shell">
 
 <aside class="sidebar">
   <div class="side-brand">
-    <img class="brand-icon fd-logo" src="/foodie-logo.svg" alt="">
-    <div>
-      <strong>FOODIE</strong>
-      <small>Seller Portal</small>
-    </div>
+    <a class="fd-logo" href="/"><img src="/logo-mark.svg" alt=""><span>foodie</span></a>
+    <small class="portal-tag">Seller Portal</small>
   </div>
 
   <div class="side-profile">
@@ -59,6 +66,7 @@
     </div>
     <div class="topbar-user">
       <span id="locChip"></span>
+      <span data-fd-theme-slot></span>
       <span class="top-user-name" id="who">Seller</span>
       <span class="top-avatar" id="topAvatar">S</span>
     </div>

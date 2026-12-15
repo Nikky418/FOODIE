@@ -1,0 +1,18 @@
+/* Dark theme (orange + black) for welcome.css: generated from that stylesheet. Loaded only by pages that load welcome.css. */
+:root[data-theme="dark"] .hero{background:radial-gradient(900px 480px at 85% 0%, rgba(242, 106, 15, .13), transparent 70%), linear-gradient(180deg, #121212 0%, #1b1714 100%) !important}
+:root[data-theme="dark"] .blob{background:linear-gradient(145deg, #754927, #f26a0f) !important}
+:root[data-theme="dark"] .track-card{background:#121212 !important}
+:root[data-theme="dark"] .tc-map{background:linear-gradient(#1f1914, #302014) !important}
+:root[data-theme="dark"] .tc-map::before{background-image:linear-gradient(#472e18 1px, transparent 1px), linear-gradient(90deg, #472e18 1px, transparent 1px) !important}
+:root[data-theme="dark"] .tc-steps li::before{background:#34271c !important}
+:root[data-theme="dark"] .float{background:#121212 !important}
+:root[data-theme="dark"] .panels{background:#121212 !important}
+:root[data-theme="dark"] .role-card{background:#121212 !important}
+:root[data-theme="dark"] .role-card:hover{border-color:#57483f !important}
+:root[data-theme="dark"] .steps li{background:#121212 !important}
+:root[data-theme="dark"] .together .fd-btn{background:#121212 !important}
+:root[data-theme="dark"] .together .fd-btn:hover{background:#261c15 !important}
+:root[data-theme="dark"] .site-footer{background:#121212 !important}
+
+/* CTA band: keep the "Start ordering" button text visible in dark mode */
+:root[data-theme="dark"] .fd-body .together a.fd-btn { background: #121212 !important; color: #ff8a3d !important; }

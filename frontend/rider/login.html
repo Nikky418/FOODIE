@@ -1,22 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Foodie – Rider Login</title>
-<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Same stylesheet as the registration page -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/brand.dark.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="login.css">
+<link rel="stylesheet" href="style.dark.css">
+<script src="/foodie-theme-switch.js"></script>
+<link rel="stylesheet" href="/foodie-dark.css">
 </head>
-<body class="rl-body">
-<div class="shell rl-shell">
+<body>
+<div class="shell">
   <aside>
-    <div class="brand"><img class="logo fd-logo" src="/foodie-logo.svg" alt=""><div><b>FOODIE</b><span>Rider Partner</span></div></div>
+    <div class="brand"><a class="fd-logo lg on-dark" href="/"><img src="/logo-mark.svg" alt=""><span>foodie</span></a></div>
+    <span class="role-badge">🛵 Delivery partner</span>
     <h2>Welcome back, rider!</h2>
     <p>Log in to see new delivery requests and your earnings.</p>
-    <div class="rl-route" aria-hidden="true"><i>🏍️</i></div><ul class="rl-perks"><li>⚡ Instant delivery requests</li><li>💰 Bonus: ₹50 → ₹80 → ₹110 every 5 orders</li><li>📍 Live route &amp; earnings</li></ul>
+    <div class="wave" aria-hidden="true"></div>
   </aside>
 
   <main>

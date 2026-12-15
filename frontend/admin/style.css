@@ -1,16 +1,16 @@
 :root{
   /* Foodie brand: orange + white */
-  --orange:#f26a1b; --orange-d:color-mix(in srgb,var(--orange) 82%,#000); --orange-t:var(--orange-d); --orange-l:color-mix(in srgb,var(--orange) 11%,var(--card));
-  --side:#2a2019; --side-2:#3b2e25; --side-txt:#f6ece3;
-  --bg:#fff8f1; --card:#ffffff; --txt:#2a2019; --mute:#7b6e64; --line:#f1e2d4;
-  --green:#1f9d55; --blue:#2f6fed; --purple:#7c4dde;
+  --orange:#f26a0f; --orange-d:color-mix(in srgb,var(--orange) 80%,#000); --orange-t:color-mix(in srgb,var(--orange) 78%,#000); --orange-l:color-mix(in srgb,var(--orange) 12%,var(--card));
+  --side:#ffffff; --side-2:#fff1e6; --side-txt:#3a2a20;
+  --bg:#fff8f2; --card:#ffffff; --txt:#2b1d16; --mute:#7a6a60; --line:#f1e2d5;
+  --green:#1e9e5a; --blue:#2f6fed; --purple:#7c4dde;
   --shadow:0 2px 12px rgba(120,60,10,.08);
   color-scheme:light;
 }
-html[data-theme=dark]{color-scheme:dark;--orange-t:color-mix(in srgb,var(--orange) 62%,#fff);--bg:#17120f;--card:#231c17;--txt:#f6efe9;--mute:#b3a59a;--line:#372c24;--side:#120e0c;--side-2:#241c17;--green:#2fbf71;--blue:#4c8dff;--purple:#9b7bff;--shadow:0 2px 12px rgba(0,0,0,.4)}
+html[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-html[data-theme=dark]{color-scheme:dark;--bg:#171211;--card:#241c1a;--txt:#f3e9e3;--mute:#a99c95;--line:#3a2f2b;--side:#120d0c;--side-2:#2b2220;--shadow:0 2px 10px rgba(0,0,0,.4)}
+html[data-theme=dark]{color-scheme:dark;--bg:#171211;--card:#241c1a;--txt:#f3e9e3;--mute:#a99c95;--line:#3a2f2b;--side:#120d0c;--side-2:#2b2220;--side-txt:#f3e9e3;--orange-t:color-mix(in srgb,var(--orange) 62%,#fff);--shadow:0 2px 10px rgba(0,0,0,.4)}
 html[data-theme=light]{color-scheme:light}
 body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);display:flex;font-size:14px}
 a{color:inherit;text-decoration:none}
@@ -18,11 +18,13 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 
 /* ---------- Sidebar ---------- */
-.sidebar{width:254px;flex:none;background:var(--side);color:var(--side-txt);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:18px 12px;overflow-y:auto;transition:transform .25s}
+.sidebar{border-right:1px solid var(--line);width:254px;flex:none;background:var(--side);color:var(--side-txt);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:18px 12px;overflow-y:auto;transition:transform .25s}
 .brand{display:flex;gap:12px;align-items:center;padding:0 8px 14px}
 
-.brand .wordmark{display:flex;align-items:center;gap:10px;font:800 24px 'Manrope','Inter',sans-serif;letter-spacing:-.6px;color:#fff;line-height:1.1}
-.brand .wordmark .fd-logo{width:36px;height:36px}
+.brand .wordmark{display:flex;align-items:center;gap:0;font:800 22px 'Manrope','Inter',sans-serif;letter-spacing:-.4px;color:#fff;line-height:1.1}
+.brand .wordmark i{margin-right:9px;width:22px;height:22px;border-radius:50% 50% 50% 7px;background:var(--orange);display:inline-block;transform:rotate(-12deg);position:relative}
+.brand .wordmark i::after{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--side)}
+.brand .wordmark em{color:var(--orange);font-style:normal}
 .brand small{display:block;color:var(--mute);font-size:12px;margin-top:4px;letter-spacing:.3px}
 .online{display:inline-block;margin-top:6px;background:var(--green);color:#fff;font-size:11px;font-weight:600;padding:2px 12px;border-radius:99px}
 .nav-title{font-size:12px;color:var(--orange);font-weight:600;margin:16px 10px 6px;letter-spacing:.3px}
@@ -44,7 +46,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .bell b{position:absolute;top:-6px;right:-8px;background:#e53935;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
 .profile{position:relative}
 .profile-btn{display:flex;align-items:center;gap:10px;font-weight:500;border-radius:99px}
-.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffa24d,#f26a1b);display:grid;place-items:center;font-size:22px;color:#fff}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff9a4d,#f26a0f);display:grid;place-items:center;font-size:22px;color:#fff}
 .dropdown{position:absolute;right:0;top:54px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);min-width:170px;padding:6px;display:none;z-index:20}
 .dropdown.open{display:block}
 .dropdown a{display:block;padding:9px 12px;border-radius:8px}
@@ -161,7 +163,7 @@ tr:hover td{background:color-mix(in srgb,var(--orange) 5%,var(--card))}
 .sw.on{background:var(--orange)}.sw.on::after{left:23px}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 
-#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);background:var(--side);color:#fff;font-weight:600;padding:12px 22px;border-radius:12px;opacity:0;transition:.25s;z-index:50}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);background:#2b1d16;color:#fff;font-weight:600;padding:12px 22px;border-radius:12px;opacity:0;transition:.25s;z-index:50}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .scrim{display:none}
 
@@ -246,8 +248,8 @@ mark{background:color-mix(in srgb,var(--orange) 28%,transparent);color:inherit;b
 .mode.on{border-color:var(--orange)}
 .mode .pv{height:62px;border-radius:8px;margin-bottom:8px;border:1px solid #0002;display:flex;gap:4px;padding:6px}
 .mode .pv i{display:block;border-radius:4px}
-.pv.l{background:#fff8f1}.pv.l i:first-child{width:22%;background:#2a2019}.pv.l i:last-child{flex:1;background:#fff}
-.pv.d{background:#17120f}.pv.d i:first-child{width:22%;background:#120e0c}.pv.d i:last-child{flex:1;background:#231c17}
+.pv.l{background:#f5f3f0}.pv.l i:first-child{width:22%;background:#141818}.pv.l i:last-child{flex:1;background:#fff}
+.pv.d{background:#141818}.pv.d i:first-child{width:22%;background:#0f1313}.pv.d i:last-child{flex:1;background:#1f2525}
 .swatches{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .swatch{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
 .swatch span{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);display:grid;place-items:center;color:#fff;font-size:16px}
@@ -293,10 +295,12 @@ body.locked{display:block}
 body.locked .sidebar,body.locked .main,body.locked .scrim{display:none!important}
 .login{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--orange) 22%,transparent),transparent 45%),var(--bg)}
 .login[hidden]{display:none}
-.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(120,60,10,.16);padding:30px 28px;display:flex;flex-direction:column;gap:14px}
+.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(120,60,10,.18);padding:30px 28px;display:flex;flex-direction:column;gap:14px}
 .login-logo{display:flex;justify-content:center}
-.login-logo .wordmark{display:flex;align-items:center;gap:10px;font:800 30px 'Manrope','Inter',sans-serif;letter-spacing:-.8px;color:var(--txt)}
-.login-logo .wordmark .fd-logo{width:42px;height:42px}
+.login-logo .wordmark{display:flex;align-items:center;gap:0;font:800 28px 'Manrope','Inter',sans-serif;letter-spacing:-.6px;color:var(--txt)}
+.login-logo .wordmark i{margin-right:10px;width:26px;height:26px;border-radius:50% 50% 50% 8px;background:var(--orange);display:inline-block;transform:rotate(-12deg);position:relative}
+.login-logo .wordmark i::after{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--card)}
+.login-logo .wordmark em{color:var(--orange);font-style:normal}
 .login-card h1{text-align:center;font:800 24px/1.15 'Manrope','Inter',sans-serif;letter-spacing:-.5px}
 .login-card h1 em{color:var(--orange);font-style:normal}
 .login-links{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
@@ -505,10 +509,19 @@ input,select,textarea{color-scheme:inherit}
 ::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
 .login-card input[type=email]:-webkit-autofill,.login-card input[type=password]:-webkit-autofill{-webkit-box-shadow:0 0 0 40px var(--card) inset;-webkit-text-fill-color:var(--txt)}
 
-/* orange & white sidebar (light theme) */
-html:not([data-theme=dark]) .sidebar{background:linear-gradient(180deg,#ff9a3d,#f26a1b);color:#fff}
-html:not([data-theme=dark]) .nav a{color:#fff}
-html:not([data-theme=dark]) .nav a:hover{background:rgba(255,255,255,.2)}
-html:not([data-theme=dark]) .nav a.active{background:#fff;color:#d95a10;box-shadow:0 6px 16px rgba(120,40,0,.2)}
-html:not([data-theme=dark]) .nav-sep{border-top-color:rgba(255,255,255,.3)}
-html:not([data-theme=dark]) .sidebar [class*=label],html:not([data-theme=dark]) .nav-title{color:#ffe2c6}
+/* ---- shared logo + split sign-in (Admin) */
+.brand .fd-logo{font-size:22px}.brand .fd-logo img{width:32px;height:32px}
+html[data-theme=dark] .fd-logo{color:#fff}
+.login{padding:0;background:#fffaf6;display:grid;grid-template-columns:minmax(300px,44%) 1fr;align-items:stretch}
+.login[hidden]{display:none}
+.login-side{position:relative;overflow:hidden;color:#fff;padding:40px clamp(26px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#2b1d16 0%,#4a2c19 55%,#f26a0f 150%)}
+.login-side::before{content:"";position:absolute;width:420px;height:420px;right:-150px;top:-120px;border-radius:50%;background:rgba(242,106,15,.25)}
+.login-side>*{position:relative;z-index:1}
+.login-side .badge{display:inline-flex;width:max-content;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.14);font:700 12px 'Inter',sans-serif;letter-spacing:.6px;text-transform:uppercase}
+.login-side h2{margin:18px 0 12px;font:800 clamp(28px,3.2vw,40px)/1.1 'Manrope','Inter',sans-serif;letter-spacing:-1.1px}
+.login-side p{max-width:400px;line-height:1.7;color:rgba(255,255,255,.85)}
+.login-side ul{list-style:none;margin:24px 0 0;display:grid;gap:12px}
+.login-side li{font-weight:600;font-size:14px}.login-side li::before{content:"✓";display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;border-radius:8px;background:#f26a0f;color:#fff;font-size:12px}
+.login-side small{color:rgba(255,255,255,.6)}
+.login-main{display:grid;place-items:center;padding:28px 18px}
+@media(max-width:900px){.login{grid-template-columns:1fr}.login-side{padding:24px}.login-side ul,.login-side small{display:none}.login-side h2{font-size:26px}}

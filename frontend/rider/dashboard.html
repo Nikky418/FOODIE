@@ -4,27 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Foodie | Rider Hub</title>
-<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="dashboard.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/brand.dark.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="dashboard.dark.css">
   <link rel="stylesheet" href="/panel-notifications.css">
+<link rel="stylesheet" href="/panel-notifications.dark.css">
   <link rel="stylesheet" href="/panel-support.css">
+<link rel="stylesheet" href="/panel-support.dark.css">
 <link rel="stylesheet" href="/foodie-theme.css">
+<link rel="stylesheet" href="/foodie-theme.dark.css">
 <style>.fd-loc{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35)}#locChip{display:inline-flex;margin-right:12px}@media(max-width:700px){#locChip .fd-loc{max-width:130px}}</style>
-<style>
-.bonus-card{margin-top:18px;padding:22px}.bonus-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.bonus-head h3{margin:0 0 4px;font-size:18px}.bonus-head p{margin:0;color:#7a6f68;font-size:14px}
-.bonus-next{font-size:30px;color:#f26a1b;white-space:nowrap}
-.bonus-dots{display:flex;gap:10px;margin:18px 0}.bonus-dots i{flex:1;height:12px;border-radius:99px;background:#f1e6dc}
-.bonus-dots i.on{background:linear-gradient(90deg,#ff9a3c,#f26a1b)}
-.bonus-ladder{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.bonus-ladder li{border:1px solid #f0e2d6;border-radius:12px;padding:12px;display:grid;gap:2px;font-size:13px;color:#7a6f68}
-.bonus-ladder li b{font-size:20px;color:#2b211b}.bonus-ladder li span{font-weight:800;color:#f26a1b;font-size:16px}
-.bonus-ladder li.next{border-color:#f26a1b;background:#fff4ea}.bonus-note{color:#7a6f68}
-@media(max-width:560px){.bonus-ladder{grid-template-columns:1fr}}
-</style>
+<script src="/foodie-theme-switch.js"></script>
+<link rel="stylesheet" href="/foodie-dark.css">
 </head>
 
 <body>
@@ -32,8 +28,8 @@
     <main class="main">
       <header class="topbar">
         <a class="brand top-brand" href="#overview">
-          <img class="brand-icon fd-logo" src="/foodie-logo.svg" alt="">
-          <span><b>FOODIE</b><small>Rider Partner</small></span>
+          <span class="fd-logo"><img src="/logo-mark.svg" alt=""><span>foodie</span></span>
+          <small class="portal-tag">Rider</small>
         </a>
 
         <nav class="top-nav" aria-label="Rider navigation">
@@ -49,6 +45,7 @@
 
         <div class="top-right">
           <span id="locChip"></span>
+          <span data-fd-theme-slot></span>
           <div class="top-user">
             <div class="avatar tiny">🛵</div>
             <b id="topName">Rider</b>
@@ -116,6 +113,22 @@
               <small id="ratingCaption">Based on customer reviews</small>
             </article>
           </div>
+
+          <section class="panel bonus-plan" aria-labelledby="bonusPlanTitle">
+            <div class="panel-title">
+              <div>
+                <h2 id="bonusPlanTitle">Delivery bonus</h2>
+                <p>Complete 5 deliveries to unlock each reward. After 15 deliveries the plan starts again at ₹50.</p>
+              </div>
+              <span class="rating-average" id="bonusCycleLabel">0 / 15 deliveries</span>
+            </div>
+            <div class="bonus-summary">
+              <div><small>Bonus earned so far</small><strong id="earnBonus">₹0</strong></div>
+              <p id="earnNextBonus">Loading bonus progress…</p>
+            </div>
+            <div class="bonus-bar"><i id="bonusBarFill"></i></div>
+            <ol class="bonus-steps" id="bonusSteps"></ol>
+          </section>
 
           <div class="main-grid">
             <section class="panel feedback-panel">
@@ -208,7 +221,7 @@
           <div class="page-heading">
             <p class="eyebrow">YOUR WORK, YOUR REWARD</p>
             <h1>Earnings</h1>
-            <p>See your delivery pay and bonus progress.</p>
+            <p>See your delivery pay. Bonus progress lives on your Overview.</p>
           </div>
 
           <div class="stats">
@@ -220,7 +233,7 @@
             <article class="stat purple-tint">
               <div class="stat-head">Total earnings</div>
               <strong id="earnTotal">₹0</strong>
-              <small>Includes delivery bonuses</small>
+              <small>Delivery pay, all time</small>
             </article>
             <article class="stat green-tint">
               <div class="stat-head">Completed orders</div>
@@ -230,26 +243,7 @@
               <div class="stat-head">Average per delivery</div>
               <strong id="earnAverage">₹0</strong>
             </article>
-            <article class="stat orange-tint">
-              <div class="stat-head">Delivery bonuses</div>
-              <strong id="earnBonus">₹0</strong>
-              <small id="earnNextBonus">Loading bonus progress…</small>
-            </article>
           </div>
-
-          <section class="panel bonus-card" aria-labelledby="bonusTitle">
-            <div class="bonus-head">
-              <div><h3 id="bonusTitle">Delivery bonus</h3><p id="bonusLine">Complete 5 deliveries to unlock your next bonus.</p></div>
-              <strong class="bonus-next" id="bonusNext">₹50</strong>
-            </div>
-            <div class="bonus-dots" id="bonusDots" aria-hidden="true"></div>
-            <ol class="bonus-ladder" id="bonusLadder">
-              <li data-step="0"><b>5</b> deliveries<span>₹50</span></li>
-              <li data-step="1"><b>10</b> deliveries<span>₹80</span></li>
-              <li data-step="2"><b>15</b> deliveries<span>₹110</span></li>
-            </ol>
-            <small class="bonus-note">After 15 deliveries the cycle starts again at ₹50.</small>
-          </section>
         </section>
 
         <section class="tab-page" id="tab-profile">

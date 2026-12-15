@@ -180,23 +180,26 @@ const DEF={
 const isAuthed=()=>!!getToken();
 const S={};
 for(const k in DEF)S[k]={...DEF[k],...store.get(k,{})};
-if(S.theme.v!==3){S.theme={...DEF.theme};store.set('theme',S.theme)}   // one-time switch to the Foodie dark/red look (can still be changed in Settings)
+if(S.theme.v!==3){S.theme={...DEF.theme};store.set('theme',S.theme)}   // one-time switch to the Foodie orange/white look (can still be changed in Settings)
 const save=k=>store.set(k,S[k]);
 const NS=store.get('notifs',{read:[],gone:[]});            // read / dismissed notification ids
 const saveN=()=>store.set('notifs',NS);
-const ACCENTS={orange:['#f26a1b','Foodie orange'],red:['#e23744','Red'],green:['#22a35a','Green'],blue:['#2f6fed','Blue'],purple:['#7c4dde','Purple']};
+const ACCENTS={orange:['#f26a0f','Foodie orange'],red:['#e23744','Red'],green:['#22a35a','Green'],blue:['#2f6fed','Blue'],purple:['#7c4dde','Purple']};
 const EMOJIS=['👩','👨','🧑‍🍳','👩‍💼','👨‍💼','🦸','🐯','🦊'];
 const isImg=a=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a||'');
 const avatarHTML=a=>isImg(a)?`<img src="${a}" alt="">`:esc(a||'👩');
 
 /* ---- theme ---- */
 if(!['light','dark'].includes(S.theme.mode))S.theme.mode='light';   // old saved "system" choice falls back to Light
+try{const sh=localStorage.getItem('foodie.theme');if(sh==='light'||sh==='dark')S.theme.mode=sh}catch(e){}   // shared light/dark choice (floating sun/moon button)
 function applyTheme(){
   const dark=S.theme.mode==='dark';
   document.documentElement.dataset.theme=dark?'dark':'light';
+  try{localStorage.setItem('foodie.theme',dark?'dark':'light')}catch(e){}
   document.documentElement.style.setProperty('--orange',(ACCENTS[S.theme.accent]||ACCENTS.orange)[0]);
 }
 applyTheme();
+window.addEventListener('foodie:theme',e=>{S.theme.mode=e.detail;store.set('theme',S.theme);applyTheme()});
 
 /* ---- notifications state ---- */
 const visibleNotifs=()=>NOTIFS.filter(n=>!NS.gone.includes(n.id)&&(n.type!=='order'||S.prefs.orderAlerts));

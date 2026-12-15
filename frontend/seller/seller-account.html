@@ -2,17 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Foodie - Seller Account</title>
-<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
-<link rel="stylesheet" href="seller-account.css"></head>
-<body><div class="layout">
-<aside class="side-panel"><div class="brand"><img class="fd-logo" src="/foodie-logo.svg" alt="" width="40" height="40">foodie <small>SELLER</small></div>
-<div class="pitch"><h1>Good food starts with great partners.</h1><p>Join Foodie and bring your restaurant closer to customers in your village and nearby areas. Make your local food business easy to discover.</p><div class="stats"><div class="stat"><b>0%</b><span>Setup fee</span></div><div class="stat"><b>Live</b><span>Order tracking</span></div><div class="stat"><b>Daily</b><span>Sales insights</span></div><div class="stat"><b>24/7</b><span>Rider network</span></div></div></div>
-<div class="panel-foot">Your local food business deserves to be discovered.<br>© 2026 Foodie</div></aside>
-<main class="content"><section class="card"><h2>Welcome back!</h2><p class="sub">Log in to access your Foodie seller account.</p>
-<form id="loginForm"><label for="email">Email or Mobile Number</label><input id="email" type="text" placeholder="Enter email or mobile number" required><label for="password">Password</label><input id="password" type="password" placeholder="Enter your password" required><p style="text-align:right;margin:-4px 0 12px"><a href="/forgot-password?role=seller" style="font-size:13px;font-weight:600">Forgot password?</a></p><button class="btn" type="submit">Log In</button></form>
-<p class="create">New to Foodie? <a href="seller-registration.html">Create Account</a></p>
-<p class="note">Create a seller account to register your restaurant and start reaching nearby customers.</p><p class="message" id="message"></p>
-</section></main></div>
+<meta name="theme-color" content="#f26a0f">
+<title>Seller log in | Foodie</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/brand.dark.css">
+<link rel="stylesheet" href="/foodie-theme.css">
+<link rel="stylesheet" href="/foodie-theme.dark.css">
+<link rel="stylesheet" href="seller-account.css">
+<link rel="stylesheet" href="seller-account.dark.css">
+<script src="/foodie-theme-switch.js"></script>
+<link rel="stylesheet" href="/foodie-dark.css">
+</head>
+<body class="fd-body">
+<div class="fd-auth-page">
+  <aside class="fd-side seller">
+    <a class="fd-logo lg on-dark" href="/"><img src="/logo-mark.svg" alt=""><span>foodie</span></a>
+    <div>
+      <span class="badge">🏪 Restaurant partner</span>
+      <h2>Good food starts with great partners.</h2>
+      <p class="lead">Bring your restaurant closer to hungry customers nearby. Manage your menu, offers and orders from one simple dashboard.</p>
+      <ul>
+        <li><i>📋</i> Update your menu and prices in seconds</li>
+        <li><i>🔔</i> Get new orders the moment they arrive</li>
+        <li><i>📈</i> See sales, reviews and growth at a glance</li>
+      </ul>
+    </div>
+    <div class="side-foot">Your local food business deserves to be discovered. · © 2026 Foodie</div>
+    <span class="side-art" aria-hidden="true">🏪</span>
+  </aside>
+  <main class="fd-auth-main">
+    <section class="fd-auth-card">
+      <h1>Seller <em>log in</em></h1>
+      <p class="sub">Log in to your Foodie restaurant account.</p>
+      <form id="loginForm">
+        <div class="fd-field"><label for="email">Email or mobile number</label><input class="fd-input" id="email" type="text" placeholder="Enter email or mobile number" required autocomplete="username"></div>
+        <div class="fd-field"><label for="password">Password</label><input class="fd-input" id="password" type="password" placeholder="Enter your password" required autocomplete="current-password"></div>
+        <div class="fd-row"><span></span><a class="fd-link" href="/forgot-password?role=seller">Forgot password?</a></div>
+        <button class="fd-btn block" type="submit">Log in</button>
+      </form>
+      <p class="message" id="message"></p>
+      <p class="fd-auth-foot">New to Foodie? <a href="seller-registration.html">Register your restaurant</a></p>
+    </section>
+  </main>
+</div>
 <script src="seller-account.js" defer></script>
 </body></html>

@@ -11,7 +11,7 @@ try { user = JSON.parse(localStorage.getItem(USER_KEY)); } catch {}
 const CART_KEY = "foodie.customer.cart";
 const isGuest = !localStorage.getItem(TOKEN_KEY);
 // Views that need an account. Guests can browse restaurants and fill a cart; they sign in when they order.
-const PRIVATE_VIEWS = ["orders", "reviews", "profile", "notifications", "support"];
+const PRIVATE_VIEWS = ["orders", "track", "reviews", "profile", "notifications", "support"];
 
 let cart = { sellerId: null, name: "", lines: {}, offerId: null };
 try {
@@ -31,60 +31,7 @@ let view = "dashboard";
 const reviewDrafts = new Map();
 let restaurantCache = [];
 let nearCity = "";
-let addressDraft = "";          // text typed by hand at checkout
-let addressExtra = "";          // door / flat no.
-let addressChoice = "";         // "saved:<id>" | "current" | "manual"
-let savedAddresses = [];
-
-const addressLine = (a) => [a.address, a.city, a.pin].filter(Boolean).join(", ");
-function currentLocationText() {
-  const loc = window.FoodieLocation?.saved();
-  return loc?.address || (loc?.label && loc.label !== "Current location" ? loc.label : "");
-}
-
-// Checkout: choose where to deliver - a saved address, the place the browser detected, or type one.
-function renderAddressChoices() {
-  const box = $("#addrChoices");
-  if (!box) return;
-  const here = currentLocationText();
-  if (!addressChoice) {
-    const def = savedAddresses.find((a) => a.is_default) || savedAddresses[0];
-    addressChoice = def ? "saved:" + def.id : here ? "current" : "manual";
-  }
-  const row = (value, title, text, extra = "") => `
-    <label class="addr-opt ${addressChoice === value ? "on" : ""}">
-      <input type="radio" name="addrPick" value="${value}" ${addressChoice === value ? "checked" : ""}>
-      <span><b>${title}</b><small>${esc(text)}</small>${extra}</span>
-    </label>`;
-  box.innerHTML =
-    savedAddresses.map((a) => row("saved:" + a.id, (a.label === "Work" ? "🏢 " : a.label === "Home" ? "🏠 " : "📍 ") + esc(a.label) + (a.is_default ? " · Default" : ""), addressLine(a))).join("") +
-    row("current", "📍 Current location", here || "Tap “Use my current location” to detect where you are", `<button type="button" class="fd-geo-btn" id="useLoc">📍 Use my current location</button>`) +
-    row("manual", "✏️ Another address", addressDraft || "Type the address below", "") +
-    `<textarea id="addrManual" rows="2" maxlength="300" placeholder="House no, street, area, city" ${addressChoice === "manual" ? "" : "hidden"}>${esc(addressDraft)}</textarea>` +
-    (isGuest ? "" : `<button type="button" class="link-btn" id="addrManage">Manage saved addresses in Settings →</button>`);
-
-  box.querySelectorAll('input[name="addrPick"]').forEach((r) => r.addEventListener("change", () => {
-    addressChoice = r.value;
-    renderAddressChoices();
-  }));
-  $("#addrManual")?.addEventListener("input", (e) => { addressDraft = e.target.value; });
-  $("#addrManage")?.addEventListener("click", () => { show("profile"); $("#addressBook").scrollIntoView({ behavior: "smooth" }); });
-  if (window.FoodieLocation) {
-    FoodieLocation.bindButton($("#useLoc"), () => { addressChoice = "current"; renderAddressChoices(); }, $("#addrStatus"));
-  }
-}
-
-// The address that will be sent with the order (null when nothing usable is chosen).
-function chosenAddress() {
-  let base = "";
-  if (addressChoice.startsWith("saved:")) {
-    const a = savedAddresses.find((x) => "saved:" + x.id === addressChoice);
-    base = a ? addressLine(a) : "";
-  } else if (addressChoice === "current") base = currentLocationText();
-  else base = ($("#addrManual")?.value || addressDraft).trim();
-  const extra = (addressExtra || "").trim();
-  return base ? (extra ? extra + ", " + base : base).slice(0, 300) : "";
-}
+let addressDraft = "";
 let orderCache = [];
 
 function toast(m) {
@@ -144,6 +91,7 @@ let customerName = user?.name || (isGuest ? "Guest" : "Customer");
 const initial = customerName.trim().charAt(0).toUpperCase() || "C";
 
 $("#welcome").textContent = isGuest ? "Welcome to Foodie!" : "Welcome, " + customerName + "!";
+$("#dashboardGreeting").textContent = isGuest ? "Hungry? Let's find something great 👋" : "Welcome back, " + customerName + "! 👋";
 $("#topName").textContent = customerName;
 $("#sideName").textContent = customerName;
 $("#sideAvatar").textContent = initial;
@@ -159,31 +107,18 @@ $("#profileCity").textContent = user?.city || "—";
 
 $("#logout").onclick = logout;
 
-// Account drop-down in the header
-const acctBtn = $("#topProfile"), acctMenu = $("#acctMenu");
-const closeAcct = () => { acctMenu.hidden = true; acctBtn.setAttribute("aria-expanded", "false"); };
-acctBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  acctMenu.hidden = !acctMenu.hidden;
-  acctBtn.setAttribute("aria-expanded", String(!acctMenu.hidden));
-});
-acctMenu.addEventListener("click", closeAcct);
-document.addEventListener("click", (e) => { if (!e.target.closest("#acct")) closeAcct(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAcct(); });
-$("#navSearch").addEventListener("click", () => setTimeout(() => $("#restaurantSearch")?.focus(), 50));
-
 if (isGuest) {
   // Browsing as a visitor: swap account controls for "Sign in".
   $("#logout").hidden = true;
   $("#signinSide").hidden = false;
   $("#signinSide").onclick = () => goLogin();
   $("#topBell").hidden = true;
-  $("#acct").hidden = true;
+  $("#topProfile").hidden = true;
   $("#topSignin").hidden = false;
   $("#topSignin").href = "login.html?next=" + encodeURIComponent("/customer/");
   document.querySelectorAll('.customer-nav [data-view="orders"], .customer-nav [data-view="reviews"], .customer-nav [data-view="profile"], .customer-nav [data-view="notifications"], .customer-nav [data-view="support"]')
     .forEach((b) => { b.title = "Sign in to use this"; });
-  $("#acctSub").textContent = "Browsing as guest";
+  document.querySelector(".customer-side-profile small").textContent = "Browsing as guest";
 }
 
 const cartCount = () =>
@@ -207,7 +142,7 @@ function show(v) {
   view = v;
   if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
 
-  ["dashboard", "restaurants", "cart", "orders", "reviews", "profile", "notifications", "support"]
+  ["dashboard", "restaurants", "cart", "orders", "track", "reviews", "profile", "notifications", "support"]
     .forEach((x) => {
       const section = $("#v-" + x);
       if (section) section.hidden = x !== v;
@@ -219,11 +154,12 @@ function show(v) {
 
   if (v === "dashboard") loadDashboard();
   if (v === "restaurants") loadRestaurants();
-  if (v === "cart") renderCart();
+  if (v === "cart") { renderCart(); loadCartTracker(); }
   if (v === "orders") loadOrders();
+  if (v !== "track") stopTracking();
+  if (v === "track") startTracking();
   if (v === "reviews") loadReviews();
-  if (v === "profile") { renderProfile(); loadAddresses(); }
-  if (v === "cart") loadAddresses().then(() => { if (view === "cart") renderCart(); });
+  if (v === "profile") renderProfile();
   if (v === "notifications") notificationPanel.load();
   if (v === "support") supportPanel.load();
 }
@@ -231,6 +167,70 @@ function show(v) {
 document.querySelectorAll("[data-view]").forEach((b) => {
   b.addEventListener("click", () => show(b.dataset.view));
 });
+
+// ---------------- saved addresses (managed in Profile, picked at checkout)
+
+let addresses = [];
+
+async function loadAddresses() {
+  if (isGuest) return;
+  try { addresses = await api("GET", "/api/customer/addresses"); } catch { /* keep the last list */ }
+  renderAddresses();
+  if (view === "cart") renderCart();
+}
+
+function renderAddresses() {
+  const box = $("#addressList");
+  if (!box) return;
+  box.innerHTML = addresses.length ? addresses.map((a) => `
+    <article class="address-card ${a.is_default ? "is-default" : ""}">
+      <span class="addr-pin" aria-hidden="true">${a.label === "Work" ? "💼" : a.label === "Home" ? "🏠" : "📍"}</span>
+      <div class="addr-body">
+        <strong>${esc(a.label)} ${a.is_default ? '<em class="addr-default">Default</em>' : ""}</strong>
+        <p>${esc(a.address)}</p>
+      </div>
+      <div class="addr-btns">
+        ${a.is_default ? "" : `<button type="button" class="text-action" data-addr-default="${a.id}">Set default</button>`}
+        <button type="button" class="text-action danger" data-addr-delete="${a.id}">Delete</button>
+      </div>
+    </article>`).join("")
+    : '<p class="sub address-empty">No saved addresses yet. Add your first one below.</p>';
+}
+
+$("#addressList")?.addEventListener("click", async (e) => {
+  const def = e.target.closest("[data-addr-default]");
+  const del = e.target.closest("[data-addr-delete]");
+  if (!def && !del) return;
+  try {
+    if (def) {
+      await api("PATCH", "/api/customer/addresses/" + def.dataset.addrDefault, { is_default: true });
+      toast("Default address updated");
+    } else {
+      if (!confirm("Delete this address?")) return;
+      await api("DELETE", "/api/customer/addresses/" + del.dataset.addrDelete);
+      toast("Address deleted");
+    }
+    await loadAddresses();
+  } catch (err) { toast(err.message); }
+});
+
+$("#addressForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = e.currentTarget.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  try {
+    await api("POST", "/api/customer/addresses", { label: $("#addrLabel").value, address: $("#addrText").value });
+    $("#addrText").value = "";
+    $("#addrMsg").textContent = "";
+    toast("Address saved");
+    await loadAddresses();
+  } catch (err) { toast(err.message); }
+  finally { btn.disabled = false; }
+});
+
+if (window.FoodieLocation && $("#addrLoc")) {
+  FoodieLocation.bindButton($("#addrLoc"), (loc) => { $("#addrText").value = loc.address || loc.label || ""; }, $("#addrMsg"));
+}
 
 // ---------------- customer profile
 
@@ -244,97 +244,6 @@ function renderProfile() {
   $("#profileCity").textContent = user?.city || "—";
   $("#profileCityInput").value = user?.city || "";
 }
-
-// ---------------- saved addresses (Settings)
-
-async function loadAddresses() {
-  if (isGuest) return;
-  try { savedAddresses = await api("GET", "/api/customer/addresses"); } catch { savedAddresses = []; }
-  renderAddressBook();
-}
-
-function renderAddressBook() {
-  const icon = (l) => (l === "Work" ? "🏢" : l === "Home" ? "🏠" : "📍");
-  $("#addrList").innerHTML = savedAddresses.length ? savedAddresses.map((a) => `
-    <article class="addr-card ${a.is_default ? "is-default" : ""}">
-      <span class="addr-ic">${icon(a.label)}</span>
-      <div class="addr-body">
-        <b>${esc(a.label)} ${a.is_default ? '<em class="addr-tag">Default</em>' : ""}</b>
-        <p>${esc(addressLine(a))}</p>
-        <div class="addr-row-actions">
-          <button type="button" class="link-btn" data-addr-edit="${a.id}">Edit</button>
-          ${a.is_default ? "" : `<button type="button" class="link-btn" data-addr-default="${a.id}">Set as default</button>`}
-          <button type="button" class="link-btn danger" data-addr-del="${a.id}">Delete</button>
-        </div>
-      </div>
-    </article>`).join("") : '<p class="muted-note">No saved addresses yet. Add one to check out faster.</p>';
-}
-
-let editingAddress = null;
-function openAddressForm(a) {
-  editingAddress = a || null;
-  $("#addrForm").hidden = false;
-  $("#addrFormTitle").textContent = a ? "Edit address" : "New address";
-  $("#addrText").value = a?.address || "";
-  $("#addrCity").value = a?.city || user?.city || "";
-  $("#addrPin").value = a?.pin || "";
-  $("#addrDefault").checked = !!a?.is_default || (!a && !savedAddresses.length);
-  $("#addrForm").dataset.lat = a?.lat ?? "";
-  $("#addrForm").dataset.lng = a?.lng ?? "";
-  const label = a?.label || "Home";
-  document.querySelectorAll("#addrForm .chip").forEach((c) => c.classList.toggle("on", c.dataset.label === label));
-  $("#addrGeoStatus").textContent = "";
-  $("#addrText").focus();
-}
-
-$("#addrNew").onclick = () => openAddressForm(null);
-$("#addrCancel").onclick = () => { $("#addrForm").hidden = true; };
-document.querySelectorAll("#addrForm .chip").forEach((c) => c.addEventListener("click", () => {
-  document.querySelectorAll("#addrForm .chip").forEach((x) => x.classList.toggle("on", x === c));
-}));
-if (window.FoodieLocation) {
-  FoodieLocation.bindButton($("#addrGeo"), (loc) => {
-    $("#addrText").value = loc.address || loc.label || "";
-    $("#addrCity").value = loc.city || loc.area || $("#addrCity").value;
-    $("#addrPin").value = (loc.pin || "").replace(/\D/g, "").slice(0, 6);
-    $("#addrForm").dataset.lat = loc.lat;
-    $("#addrForm").dataset.lng = loc.lng;
-  }, $("#addrGeoStatus"));
-}
-
-$("#addrForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const form = e.currentTarget;
-  const body = {
-    label: form.querySelector(".chip.on")?.dataset.label || "Home",
-    address: $("#addrText").value.trim(),
-    city: $("#addrCity").value.trim(),
-    pin: $("#addrPin").value.trim(),
-    is_default: $("#addrDefault").checked,
-    lat: form.dataset.lat || null,
-    lng: form.dataset.lng || null
-  };
-  if (body.address.length < 6) return toast("Enter the full address (house no, street, area).");
-  try {
-    if (editingAddress) await api("PATCH", "/api/customer/addresses/" + editingAddress.id, body);
-    else await api("POST", "/api/customer/addresses", body);
-    form.hidden = true;
-    addressChoice = "";
-    await loadAddresses();
-    toast("Address saved");
-  } catch (err) { toast(err.message); }
-});
-
-$("#addrList").addEventListener("click", async (e) => {
-  const edit = e.target.closest("[data-addr-edit]");
-  const def = e.target.closest("[data-addr-default]");
-  const del = e.target.closest("[data-addr-del]");
-  try {
-    if (edit) openAddressForm(savedAddresses.find((a) => a.id === Number(edit.dataset.addrEdit)));
-    else if (def) { await api("PATCH", "/api/customer/addresses/" + def.dataset.addrDefault, { is_default: true }); addressChoice = ""; await loadAddresses(); }
-    else if (del && confirm("Delete this address?")) { await api("DELETE", "/api/customer/addresses/" + del.dataset.addrDel); addressChoice = ""; await loadAddresses(); toast("Address deleted"); }
-  } catch (err) { toast(err.message); }
-});
 
 $("#customerProfileForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -350,6 +259,7 @@ $("#customerProfileForm").addEventListener("submit", async (event) => {
     customerName = user.name || "Customer";
     localStorage.setItem(USER_KEY, JSON.stringify(user));
     $("#welcome").textContent = "Welcome, " + customerName + "!";
+    $("#dashboardGreeting").textContent = "Welcome back, " + customerName + "! 👋";
     $("#topName").textContent = customerName;
     $("#sideName").textContent = customerName;
     const initial = customerName.trim().charAt(0).toUpperCase() || "C";
@@ -402,7 +312,7 @@ function renderRestaurantLists() {
     : '<p class="sub">No restaurants match your search. Try another name or city.</p>';
 
   $("#dashboardRestaurants").innerHTML = restaurantCache.length
-    ? restaurantCache.slice(0, 8).map(restaurantCard).join("")
+    ? restaurantCache.slice(0, 6).map(restaurantCard).join("")
     : '<p class="sub">No restaurants are open yet. Check back soon!</p>';
 }
 
@@ -600,15 +510,6 @@ document.querySelectorAll("[data-category]").forEach((b) => {
   });
 });
 
-document.querySelectorAll("[data-promo]").forEach((b) => {
-  b.addEventListener("click", () => {
-    if (b.dataset.promo === "cart") return show("cart");
-    $("#restaurantSearch").value = "";
-    $("#cityFilter").value = "";
-    show("restaurants");
-  });
-});
-
 // ---------------- cart and checkout
 
 function cartOfferDiscount(offer, lines) {
@@ -748,18 +649,49 @@ function renderCart() {
        <div class="bill-row bill-payable"><strong>To pay</strong><strong>₹${finalTotal}</strong></div>
        ${discount ? `<div class="savings-message">🎉 You're saving ₹${discount} on this order!</div>` : ""}
      </section>
-     <section class="cart-address" aria-labelledby="addrTitle">
-       <h3 id="addrTitle">Delivery address</h3>
-       <div id="addrChoices" class="addr-choices"></div>
-       <label class="addr-flat">Door / flat no. &amp; landmark <span>(optional)</span>
-         <input id="addrFlat" maxlength="80" placeholder="e.g. Flat 302, near the temple" value="${esc(addressExtra)}"></label>
+     <div class="field cart-address">
+       <label for="addr" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">Delivery address
+         <button type="button" class="fd-geo-btn" id="useLoc">📍 Use my current location</button></label>
+       ${addresses.length ? `<div class="saved-addr" id="savedAddr">${addresses.map((a) => `
+         <button type="button" class="addr-chip" data-saved-addr="${a.id}"><b>${a.label === "Work" ? "💼" : a.label === "Home" ? "🏠" : "📍"} ${esc(a.label)}</b><span>${esc(a.address)}</span></button>`).join("")}</div>`
+         : (isGuest ? "" : '<small class="fd-hint">Tip: save addresses in My Profile and pick them here in one tap.</small>')}
+       <input id="addr" placeholder="House no, street, area, city" maxlength="300" value="${esc(addressDraft)}" autocomplete="street-address">
        <small id="addrStatus" class="fd-hint"></small>
-     </section>
+     </div>
      ${isGuest ? '<p class="sub" style="margin:0 0 10px">You\'ll be asked to sign in or create an account when you place your order. Your cart is saved.</p>' : ""}
      <button class="btn cart-place-button" id="place" type="button">${isGuest ? "Sign in to place order" : "Place order"} · ₹${finalTotal}</button>`;
 
-  renderAddressChoices();
-  $("#addrFlat").addEventListener("input", (e) => { addressExtra = e.target.value; });}
+  const addr = $("#addr");
+  const markSaved = () => document.querySelectorAll("[data-saved-addr]").forEach((b) => {
+    const a = addresses.find((x) => String(x.id) === b.dataset.savedAddr);
+    b.classList.toggle("on", !!a && a.address === addressDraft.trim());
+  });
+  addr.addEventListener("input", () => { addressDraft = addr.value; markSaved(); });
+  $("#savedAddr")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-saved-addr]");
+    const a = chip && addresses.find((x) => String(x.id) === chip.dataset.savedAddr);
+    if (!a) return;
+    addressDraft = a.address;
+    addr.value = a.address;
+    markSaved();
+  });
+  if (!addressDraft && addresses.length) {
+    addressDraft = (addresses.find((x) => x.is_default) || addresses[0]).address;
+    addr.value = addressDraft;
+  }
+  markSaved();
+  if (!addressDraft) {
+    const loc = window.FoodieLocation?.saved();
+    if (loc?.address) { addressDraft = loc.address; addr.value = addressDraft; }
+    else if (user?.city) { addr.placeholder = "House no, street, area, " + user.city; }
+  }
+  if (window.FoodieLocation) {
+    FoodieLocation.bindButton($("#useLoc"), (loc) => {
+      addressDraft = loc.address || loc.label;
+      addr.value = addressDraft;
+    }, $("#addrStatus"));
+  }
+}
 
 $("#cartBox").onclick = async (e) => {
   const offerButton = e.target.closest("[data-offer-action]");
@@ -787,13 +719,14 @@ $("#cartBox").onclick = async (e) => {
   if (!e.target.closest("#place")) return;
 
   const btn = e.target.closest("#place");
+  const address = $("#addr").value.trim();
+
+  if (!address) return toast("Please enter your delivery address.");
   if (!cartCount()) return toast("Your cart is empty.");
   if (isGuest) {                         // sign-in is only needed now, at checkout
     saveCart();
     return goLogin("/customer/#cart");
   }
-  const address = chosenAddress();
-  if (!address) return toast("Please choose or enter your delivery address.");
 
   btn.disabled = true;
 
@@ -810,7 +743,6 @@ $("#cartBox").onclick = async (e) => {
 
     cart = { sellerId: null, name: "", lines: {}, offerId: null };
     addressDraft = "";
-    addressExtra = "";
     updateCartBadge();
     $("#checkoutInvoiceMessage").textContent = `Order ${order.code} placed. Your invoice is ready.`;
     $("#checkoutInvoiceButton").dataset.invoice = order.id;
@@ -883,6 +815,12 @@ function renderOrderList(list) {
       ${o.status === "Pending"
         ? `<button class="btn-sm no" data-cancel="${o.id}" type="button">Cancel order</button>`
         : ""}
+      ${o.status !== "Cancelled"
+        ? `<button class="btn-sm track-btn" data-track="${Number(o.id)}" type="button">📍 ${o.status === "Delivered" ? "View trip" : "Track order"}</button>`
+        : ""}
+      ${["Delivered", "Cancelled"].includes(o.status)
+        ? `<button class="btn-sm reorder-btn" data-reorder="${Number(o.id)}" type="button">↻ Reorder</button>`
+        : ""}
       ${o.status === "Delivered" ? reviewBlock(o, "restaurant") + reviewBlock(o, "rider") : ""}
     </div>`).join("") : '<p class="sub">No orders yet. Your orders will appear here.</p>';
 }
@@ -912,7 +850,51 @@ async function viewOrderInvoice(button) {
 
 $("#checkoutInvoiceButton").onclick = (event) => viewOrderInvoice(event.currentTarget);
 
+// ---------------- reorder: put a past order's dishes back in the cart at today's menu prices
+
+async function reorder(button) {
+  const order = orderCache.find((o) => o.id === Number(button.dataset.reorder));
+  if (!order) return;
+  button.disabled = true;
+  try {
+    const menu = await api("GET", `/api/customer/restaurants/${order.seller_id}/menu`);
+    const byName = new Map((menu.items || []).map((m) => [String(m.name).trim().toLowerCase(), m]));
+    const lines = {};
+    const missing = [];
+    for (const it of order.items) {
+      const m = byName.get(String(it.name).trim().toLowerCase());
+      if (!m) { missing.push(it.name); continue; }
+      lines[m.id] = {
+        id: m.id, name: m.name, emoji: m.emoji, price: m.price,
+        qty: Math.min(20, (lines[m.id]?.qty || 0) + it.qty)
+      };
+    }
+    if (!Object.keys(lines).length) {
+      return toast("Sorry, none of these dishes are available right now.");
+    }
+    if (cart.sellerId && cart.sellerId !== order.seller_id && cartCount() &&
+        !confirm("Your cart has items from another restaurant. Replace it with this order?")) {
+      return;
+    }
+    cart = { sellerId: order.seller_id, name: order.restaurant, lines, offerId: null };
+    updateCartBadge();
+    toast(missing.length
+      ? `Added to cart. Not available now: ${missing.join(", ")}`
+      : `${order.code} added to your cart`);
+    show("cart");
+  } catch (err) {
+    toast(err.message || "Could not reorder. This restaurant may be unavailable.");
+  } finally {
+    button.disabled = false;
+  }
+}
+
 $("#orderList").onclick = async (e) => {
+  const trackButton = e.target.closest("[data-track]");
+  if (trackButton) return openTracking(Number(trackButton.dataset.track));
+  const reorderButton = e.target.closest("[data-reorder]");
+  if (reorderButton) return reorder(reorderButton);
+
   const invoiceButton = e.target.closest("[data-invoice]");
   if (invoiceButton) return viewOrderInvoice(invoiceButton);
 
@@ -1046,12 +1028,68 @@ if (!isGuest) {
   window.addEventListener("foodie:support-created", supportBadge);
 }
 
+// ---------------- order status tracker shown on the cart page
+
+const TRACK_STEPS = ["Order placed", "Preparing", "Out for delivery", "Delivered"];
+const trackStage = (status) => ({
+  Pending: 0, Accepted: 0, Preparing: 1, "Ready for Pickup": 1, "Out for Delivery": 2, Delivered: 3
+}[status] ?? 0);
+const trackNote = (o) => ({
+  Pending: "Waiting for the restaurant to accept",
+  Accepted: "Accepted by the restaurant",
+  Preparing: "Your food is being prepared",
+  "Ready for Pickup": "Ready, waiting for a rider",
+  "Out for Delivery": o.rider ? `${o.rider} is on the way` : "On the way to you",
+  Delivered: "Delivered. Enjoy your meal!"
+}[o.status] || o.status);
+
+function renderCartTracker(list) {
+  const box = $("#cartTracker");
+  const dayAgo = Date.now() - 24 * 3600 * 1000;
+  const rows = list
+    .filter((o) => o.status !== "Cancelled" &&
+      (o.status !== "Delivered" || new Date(o.created_at).getTime() > dayAgo))
+    .slice(0, 5);
+  box.hidden = !rows.length;
+  if (!rows.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `
+    <div class="tracker-head">
+      <div><h2>Track your orders</h2><p>Live status of your recent orders.</p></div>
+      <button class="text-action" type="button" data-view="orders">All orders →</button>
+    </div>
+    ${rows.map((o) => {
+      const stage = trackStage(o.status);
+      return `<article class="track-card" data-status="${esc(o.status)}">
+        <div class="track-top">
+          <div><b>${esc(o.code)}</b> · ${esc(o.restaurant)}<small>${esc(trackNote(o))}</small></div>
+          <span class="tag t-${String(o.status).replace(/ /g, "")}">${esc(o.status)}</span>
+        </div>
+        <button class="btn-sm track-live" data-track="${Number(o.id)}" type="button">📍 Track live on map</button>
+        <ol class="track-steps" style="--stage:${stage}">
+          ${TRACK_STEPS.map((label, i) => `
+            <li class="${i < stage ? "done" : i === stage ? "now" : ""}"><i>${i < stage || (i === stage && stage === 3) ? "✓" : i + 1}</i><span>${label}</span></li>`).join("")}
+        </ol>
+      </article>`;
+    }).join("")}`;
+  box.querySelector("[data-view]").onclick = () => show("orders");
+  box.querySelectorAll("[data-track]").forEach((b) => { b.onclick = () => openTracking(Number(b.dataset.track)); });
+}
+
+async function loadCartTracker() {
+  if (isGuest) { $("#cartTracker").hidden = true; return; }
+  try {
+    const list = await api("GET", "/api/customer/orders");
+    orderCache = Array.isArray(list) ? list : orderCache;
+    renderCartTracker(orderCache);
+  } catch { /* keep what is shown */ }
+}
+
 // ---------------- live order status refresh
 
 setInterval(() => {
-  if (view === "orders" && !document.activeElement.matches("input")) {
-    loadOrders();
-  }
+  if (document.hidden || document.activeElement.matches("input")) return;
+  if (view === "orders") loadOrders();
+  if (view === "cart") loadCartTracker();
 }, 8000);
 
 // Location: detect once (the browser asks permission), show it in the top bar, rank nearby restaurants first.
@@ -1066,6 +1104,151 @@ if (window.FoodieLocation) {
   });
 }
 
+// ---------------- live tracking map (animated SVG: restaurant -> rider -> your door)
+
+const SVGNS = "http://www.w3.org/2000/svg";
+const TRIP_MINUTES = 18;              // simulated door-to-door time once the rider has picked the order up
+let trackId = null, trackOrder = null, trackRaf = 0, trackPoll = 0, trackGeo = null;
+
+const seeded = (n) => { let x = Math.sin(n * 9301 + 49297) * 233280; return () => ((x = Math.sin(x) * 233280) % 1 + 1) % 1; };
+const svgEl = (tag, attrs = {}, parent) => {
+  const el = document.createElementNS(SVGNS, tag);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  if (parent) parent.appendChild(el);
+  return el;
+};
+
+function openTracking(id) {
+  trackId = id;
+  show("track");
+}
+
+function stopTracking() {
+  cancelAnimationFrame(trackRaf); clearInterval(trackPoll);
+  trackRaf = 0; trackPoll = 0;
+}
+
+async function startTracking() {
+  if (!trackId) return show("orders");
+  stopTracking();
+  await refreshTracking(true);
+  trackPoll = setInterval(() => { if (!document.hidden) refreshTracking(false); }, 8000);
+}
+
+async function refreshTracking(rebuild) {
+  try {
+    const list = await api("GET", "/api/customer/orders");
+    orderCache = Array.isArray(list) ? list : orderCache;
+    const o = orderCache.find((x) => x.id === trackId);
+    if (!o) { toast("Order not found"); return show("orders"); }
+    const first = !trackOrder || trackOrder.id !== o.id;
+    trackOrder = o;
+    if (rebuild || first) buildTrackMap(o);
+    paintTracking(o);
+  } catch (e) { toast(e.message); }
+}
+
+function buildTrackMap(o) {
+  const svg = $("#lt-map");
+  svg.innerHTML = "";
+  const rnd = seeded(o.id);
+  // streets
+  const g = svgEl("g", { class: "lt-streets" }, svg);
+  for (let x = -20; x < 430; x += 38 + Math.floor(rnd() * 22)) svgEl("line", { x1: x, y1: 0, x2: x + (rnd() * 24 - 12), y2: 420 }, g);
+  for (let y = -10; y < 430; y += 34 + Math.floor(rnd() * 24)) svgEl("line", { x1: 0, y1: y, x2: 400, y2: y + (rnd() * 20 - 10) }, g);
+  for (let i = 0; i < 3; i++) svgEl("line", { x1: rnd() * 400, y1: 0, x2: rnd() * 400, y2: 420, class: "lt-main" }, g);
+  const park = svgEl("rect", { x: 250 + rnd() * 40, y: 60 + rnd() * 30, width: 80, height: 70, rx: 14, class: "lt-park" }, svg);
+  // route: restaurant (lower left) -> home (upper right), right-angled like city streets
+  const R = { x: 60 + rnd() * 50, y: 300 + rnd() * 60 }, H = { x: 290 + rnd() * 60, y: 70 + rnd() * 40 };
+  const m1 = 150 + rnd() * 60, m2 = 190 + rnd() * 50, m3 = 170 + rnd() * 60;
+  const d = `M${R.x} ${R.y} L${R.x} ${m2 + 60} L${m1} ${m2 + 60} L${m1} ${m3} L${H.x - 40} ${m3} L${H.x - 40} ${H.y} L${H.x} ${H.y}`;
+  const base = svgEl("path", { d, class: "lt-route-base" }, svg);
+  const done = svgEl("path", { d, class: "lt-route-done" }, svg);
+  const len = base.getTotalLength();
+  done.style.strokeDasharray = len; done.style.strokeDashoffset = len;
+  // pins
+  const rest = svgEl("g", { class: "lt-pin", transform: `translate(${R.x} ${R.y})` }, svg);
+  svgEl("circle", { r: 16, class: "lt-pulse" }, rest);
+  svgEl("circle", { r: 14, class: "lt-pin-bg" }, rest);
+  svgEl("text", { class: "lt-emoji", "text-anchor": "middle", y: 6 }, rest).textContent = "🍽️";
+  const home = svgEl("g", { class: "lt-pin", transform: `translate(${H.x} ${H.y})` }, svg);
+  svgEl("circle", { r: 15, class: "lt-pin-home" }, home);
+  svgEl("text", { class: "lt-emoji", "text-anchor": "middle", y: 6 }, home).textContent = "🏠";
+  // rider
+  const rider = svgEl("g", { class: "lt-rider-marker" }, svg);
+  svgEl("ellipse", { cx: 0, cy: 14, rx: 14, ry: 4, class: "lt-shadow" }, rider);
+  const flip = svgEl("g", {}, rider);
+  svgEl("text", { class: "lt-scooter", "text-anchor": "middle", y: 10 }, flip).textContent = "🛵";
+  trackGeo = { base, done, len, rider, flip, R, H, lastX: R.x };
+}
+
+function trackProgress(o) {
+  if (o.status === "Delivered") return 1;
+  if (o.status !== "Out for Delivery") return 0;
+  const key = "foodie.track." + o.id;
+  let t0 = Number(localStorage.getItem(key));
+  if (!t0) { t0 = Date.now(); try { localStorage.setItem(key, String(t0)); } catch {} }
+  return Math.min(0.96, (Date.now() - t0) / (TRIP_MINUTES * 60000));
+}
+
+function paintTracking(o) {
+  const stage = trackStage(o.status);
+  const headline = {
+    Pending: "Waiting for the restaurant", Accepted: "Restaurant accepted your order",
+    Preparing: "Your food is being prepared", "Ready for Pickup": "Food is ready, finding a rider",
+    "Out for Delivery": "Order is on the way", Delivered: "Order delivered", Cancelled: "Order cancelled"
+  }[o.status] || o.status;
+  $("#lt-title").textContent = `${o.code} · ${o.restaurant}`;
+  $("#lt-sub").textContent = o.status === "Delivered" ? "This trip is complete." : "Live map of your delivery.";
+  $("#lt-headline").textContent = headline;
+  $("#lt-addr").textContent = o.address || "Your saved address";
+  $("#lt-share-for").textContent = `Send ${o.code} tracking to a friend or family member`;
+  $("#liveTrack").dataset.status = o.status;
+
+  $("#lt-steps").innerHTML = TRACK_STEPS.map((label, i) => `
+    <li class="${i < stage || o.status === "Delivered" ? "done" : i === stage ? "now" : ""}"><i>${i < stage || o.status === "Delivered" ? "✓" : i + 1}</i><span>${label}</span></li>`).join("");
+
+  const phone = o.rider_phone ? String(o.rider_phone).replace(/\D/g, "") : "";
+  $("#lt-rider").innerHTML = o.rider ? `
+    <div class="lt-avatar">${esc(o.rider.trim().charAt(0).toUpperCase())}</div>
+    <div class="lt-rider-info"><b>${esc(o.rider)}</b><small>Your delivery partner</small></div>
+    ${phone ? `<a class="lt-call" href="tel:+91${phone}" aria-label="Call ${esc(o.rider)}">📞</a>` : ""}`
+    : `<div class="lt-avatar wait">🛵</div><div class="lt-rider-info"><b>Delivery partner not assigned yet</b><small>You will see them here once a rider picks up your order.</small></div>`;
+
+  stopRaf();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = () => {
+    const t = trackGeo; if (!t || !trackOrder) return;
+    const p = trackProgress(trackOrder);
+    const at = t.base.getPointAtLength(t.len * p);
+    const ahead = t.base.getPointAtLength(Math.min(t.len, t.len * p + 2));
+    t.rider.setAttribute("transform", `translate(${at.x} ${at.y - 6})`);
+    if (Math.abs(ahead.x - at.x) > .1) t.flip.setAttribute("transform", ahead.x < at.x ? "scale(-1 1)" : "scale(1 1)");
+    t.done.style.strokeDashoffset = t.len * (1 - p);
+    const left = Math.max(1, Math.ceil((1 - p) * TRIP_MINUTES));
+    $("#lt-eta").textContent = trackOrder.status === "Delivered" ? "Delivered ✓"
+      : trackOrder.status === "Out for Delivery" ? `${left} min${left === 1 ? "" : "s"} • On time`
+      : trackOrder.status === "Cancelled" ? "Cancelled" : "Preparing • ETA after pickup";
+    $("#liveTrack").classList.toggle("is-moving", trackOrder.status === "Out for Delivery");
+    if (trackView() && trackOrder.status === "Out for Delivery") trackRaf = reduce ? setTimeout(tick, 5000) : requestAnimationFrame(tick);
+  };
+  tick();
+}
+const trackView = () => view === "track";
+const stopRaf = () => { cancelAnimationFrame(trackRaf); clearTimeout(trackRaf); trackRaf = 0; };
+
+$("#lt-refresh").onclick = () => refreshTracking(false);
+$("#lt-locate").onclick = () => { toast(trackOrder?.address ? "Delivering to: " + trackOrder.address : "Delivery address not available"); };
+$("#lt-share").onclick = async () => {
+  if (!trackOrder) return;
+  const text = `Track my Foodie order ${trackOrder.code} from ${trackOrder.restaurant}: status is "${trackOrder.status}".`;
+  try {
+    if (navigator.share) await navigator.share({ title: "Foodie order tracking", text, url: location.origin + "/customer/" });
+    else { await navigator.clipboard.writeText(text); toast("Tracking message copied"); }
+  } catch { /* cancelled */ }
+};
+
+loadAddresses();
 updateCartBadge();
 const startView = location.hash.slice(1);
 show(["dashboard", "restaurants", "cart", ...PRIVATE_VIEWS].includes(startView) ? startView : "dashboard");

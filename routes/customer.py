@@ -120,6 +120,7 @@ def order_json(o):
         "code": f"#FO{o.id}",
         "status": o.status,
         "total": o.total,
+        "seller_id": o.seller_id,
         "restaurant": o.seller.restaurant_name,
         "created_at": iso(o.created_at),
         "address": o.address,
@@ -133,6 +134,7 @@ def order_json(o):
             for i in o.items
         ],
         "rider": o.rider.name if o.rider else None,
+        "rider_phone": o.rider.phone if o.rider else None,
         "review": {
             "rating": o.review.rating,
             "comment": o.review.comment
@@ -492,118 +494,107 @@ def customer_offers():
     return jsonify(result)
 
 
-# ---------------------------------------------------------------- saved addresses (profile -> checkout)
-MAX_ADDRESSES = 10
-
-
-def address_json(a):
-    return {"id": a.id, "label": a.label, "address": a.address, "city": a.city, "pin": a.pin,
-            "lat": a.lat, "lng": a.lng, "is_default": a.is_default}
-
-
-def read_address(d, partial=False):
-    """Validated fields from a request body. Returns (fields, error)."""
-    out = {}
-    if "address" in d or not partial:
-        text = " ".join(str(d.get("address") or "").split())
-        if len(text) < 6:
-            return None, "Enter the full delivery address (house no, street, area)"
-        if len(text) > 300:
-            return None, "Address must be 300 characters or fewer"
-        out["address"] = text
-    if "label" in d or not partial:
-        label = " ".join(str(d.get("label") or "Home").split())[:30] or "Home"
-        out["label"] = label
-    for key, limit in (("city", 100), ("pin", 10)):
-        if key in d or not partial:
-            out[key] = str(d.get(key) or "").strip()[:limit]
-    for key, lo, hi in (("lat", -90, 90), ("lng", -180, 180)):
-        if key in d:
-            try:
-                v = None if d[key] in (None, "") else float(d[key])
-            except (TypeError, ValueError):
-                return None, "Invalid location"
-            if v is not None and not lo <= v <= hi:
-                return None, "Invalid location"
-            out[key] = v
-    return out, None
-
-
-def set_default(customer_id, keep_id):
-    CustomerAddress.query.filter(CustomerAddress.customer_id == customer_id, CustomerAddress.id != keep_id) \
-        .update({"is_default": False}, synchronize_session=False)
-
-
-@bp.get("/addresses")
-@require_role("customer")
-def list_addresses():
-    rows = CustomerAddress.query.filter_by(customer_id=g.user.id) \
-        .order_by(CustomerAddress.is_default.desc(), CustomerAddress.id.desc()).all()
-    return jsonify([address_json(a) for a in rows])
-
-
-@bp.post("/addresses")
-@require_role("customer")
-def add_address():
-    d = request.get_json(silent=True) or {}
-    fields, problem = read_address(d)
-    if problem:
-        return err(problem, 422)
-    existing = CustomerAddress.query.filter_by(customer_id=g.user.id).count()
-    if existing >= MAX_ADDRESSES:
-        return err(f"You can save up to {MAX_ADDRESSES} addresses. Delete one to add another.", 409)
-    a = CustomerAddress(customer_id=g.user.id, is_default=bool(d.get("is_default")) or existing == 0, **fields)
-    db.session.add(a)
-    db.session.flush()
-    if a.is_default:
-        set_default(g.user.id, a.id)
-    db.session.commit()
-    return jsonify(address_json(a)), 201
-
-
-def own_address(aid):
-    return CustomerAddress.query.filter_by(id=aid, customer_id=g.user.id).first()
-
-
-@bp.patch("/addresses/<int:aid>")
-@require_role("customer")
-def edit_address(aid):
-    a = own_address(aid)
-    if not a:
-        return err("Address not found", 404)
-    d = request.get_json(silent=True) or {}
-    fields, problem = read_address(d, partial=True)
-    if problem:
-        return err(problem, 422)
-    for k, v in fields.items():
-        setattr(a, k, v)
-    if d.get("is_default"):
-        a.is_default = True
-        set_default(g.user.id, a.id)
-    db.session.commit()
-    return jsonify(address_json(a))
-
-
-@bp.delete("/addresses/<int:aid>")
-@require_role("customer")
-def delete_address(aid):
-    a = own_address(aid)
-    if not a:
-        return err("Address not found", 404)
-    was_default = a.is_default
-    db.session.delete(a)
-    db.session.flush()
-    if was_default:                                   # promote the newest remaining address
-        nxt = CustomerAddress.query.filter_by(customer_id=g.user.id).order_by(CustomerAddress.id.desc()).first()
-        if nxt:
-            nxt.is_default = True
-    db.session.commit()
-    return jsonify({"ok": True})
-
-
 # ---------------------------------------------------------------- guest browsing (no login needed)
 # Visitors can look around freely; only placing an order (POST /orders) requires a customer account.
 storefront = Blueprint("storefront", __name__, url_prefix="/api/public")
 storefront.add_url_rule("/restaurants", endpoint="restaurants", view_func=restaurants.__wrapped__)
 storefront.add_url_rule("/restaurants/<int:sid>/menu", endpoint="menu", view_func=menu.__wrapped__)
 storefront.add_url_rule("/offers", endpoint="offers", view_func=customer_offers.__wrapped__)
+
+
+# ---------------------------------------------------------------- saved delivery addresses (shown in Profile)
+
+MAX_ADDRESSES = 10
+ADDRESS_LABELS = ("Home", "Work", "Other")
+
+
+def address_json(a):
+    return {"id": a.id, "label": a.label, "address": a.address, "is_default": bool(a.is_default)}
+
+
+def _clean_address(data, partial=False):
+    """Return (label, address, error). With partial=True missing keys are returned as None."""
+    label = address = None
+    if "label" in data or not partial:
+        label = (data.get("label") or "Home").strip()
+        label = label if label in ADDRESS_LABELS else "Other"
+    if "address" in data or not partial:
+        address = " ".join((data.get("address") or "").split())
+        if len(address) < 6:
+            return None, None, "Enter the full address (house no, street, area, city)"
+        if len(address) > 300:
+            return None, None, "Address must be 300 characters or fewer"
+    return label, address, None
+
+
+def _make_default(customer_id, keep_id):
+    CustomerAddress.query.filter(CustomerAddress.customer_id == customer_id,
+                                 CustomerAddress.id != keep_id).update({"is_default": False})
+
+
+@bp.get("/addresses")
+@require_role("customer")
+def list_addresses():
+    rows = (CustomerAddress.query.filter_by(customer_id=g.user.id)
+            .order_by(CustomerAddress.is_default.desc(), CustomerAddress.id).all())
+    return jsonify([address_json(a) for a in rows])
+
+
+@bp.post("/addresses")
+@require_role("customer")
+def add_address():
+    data = request.get_json(silent=True) or {}
+    label, address, error = _clean_address(data)
+    if error:
+        return err(error, 422)
+    mine = CustomerAddress.query.filter_by(customer_id=g.user.id).all()
+    if len(mine) >= MAX_ADDRESSES:
+        return err(f"You can save up to {MAX_ADDRESSES} addresses. Delete one to add another.", 409)
+    if any(a.address.lower() == address.lower() for a in mine):
+        return err("This address is already saved", 409)
+    row = CustomerAddress(customer_id=g.user.id, label=label, address=address,
+                          is_default=bool(data.get("is_default")) or not mine)
+    db.session.add(row)
+    db.session.flush()
+    if row.is_default:
+        _make_default(g.user.id, row.id)
+    db.session.commit()
+    return jsonify(address_json(row)), 201
+
+
+@bp.patch("/addresses/<int:aid>")
+@require_role("customer")
+def edit_address(aid):
+    row = CustomerAddress.query.filter_by(id=aid, customer_id=g.user.id).first()
+    if not row:
+        return err("Address not found", 404)
+    data = request.get_json(silent=True) or {}
+    label, address, error = _clean_address(data, partial=True)
+    if error:
+        return err(error, 422)
+    if label is not None:
+        row.label = label
+    if address is not None:
+        row.address = address
+    if data.get("is_default"):
+        row.is_default = True
+        _make_default(g.user.id, row.id)
+    db.session.commit()
+    return jsonify(address_json(row))
+
+
+@bp.delete("/addresses/<int:aid>")
+@require_role("customer")
+def delete_address(aid):
+    row = CustomerAddress.query.filter_by(id=aid, customer_id=g.user.id).first()
+    if not row:
+        return err("Address not found", 404)
+    was_default = row.is_default
+    db.session.delete(row)
+    db.session.flush()
+    if was_default:
+        nxt = CustomerAddress.query.filter_by(customer_id=g.user.id).order_by(CustomerAddress.id).first()
+        if nxt:
+            nxt.is_default = True
+    db.session.commit()
+    return jsonify({"ok": True})

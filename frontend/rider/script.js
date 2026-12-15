@@ -35,10 +35,6 @@
         return $('input[name=veh]:checked').value;
     }
 
-    function isCycle() {
-        return veh() === 'Cycle';
-    }
-
     function bad(el, on) {
         var f = el.closest('.f');
         if (f) f.classList.toggle('bad', on);
@@ -87,16 +83,14 @@
                 'Enter a 10-digit mobile number.';
 
         } else if (n === 1) {
-            var c = isCycle();
-
             ok = bad(
                 $('#lic'),
-                !c && $('#lic').value.trim().length < 5
+                $('#lic').value.trim().length < 5
             ) && ok;
 
             ok = bad(
                 $('#vno'),
-                !c && $('#vno').value.trim().length < 4
+                $('#vno').value.trim().length < 4
             ) && ok;
 
         } else {
@@ -107,7 +101,7 @@
 
             ok = bad(
                 $('[data-key=licence]'),
-                !isCycle() && !files.licence
+                !files.licence
             ) && ok;
 
             ok = bad(
@@ -143,25 +137,8 @@
         $('#back').style.visibility = n ? 'visible' : 'hidden';
         $('#next').textContent = n === 2 ? 'Register' : 'Next';
 
-        var c = isCycle();
-
-        $('#licUp').style.display = c ? 'none' : '';
-
         window.scrollTo(0, 0);
     }
-
-    // Vehicle selection
-    function cycleUI() {
-        var c = isCycle();
-
-        $('#lic').closest('.f').style.display = c ? 'none' : '';
-        $('#vno').closest('.f').style.display = c ? 'none' : '';
-        $('#cycleNote').style.display = c ? 'block' : 'none';
-    }
-
-    $$('input[name=veh]').forEach(function (r) {
-        r.addEventListener('change', cycleUI);
-    });
 
     // Password visibility
     $$('.eye').forEach(function (b) {
@@ -266,8 +243,6 @@
 
         $('input[name=veh][value=Bike]').checked = true;
 
-        cycleUI();
-
         $('#done').style.display = 'none';
         $('#formArea').style.display = 'block';
 
@@ -304,16 +279,14 @@
             fd.append('confirm_password', $('#pw2').value);
             fd.append('vehicle', veh());
 
-            if (!isCycle()) {
-                fd.append('licence_number', $('#lic').value.trim());
+            fd.append('licence_number', $('#lic').value.trim());
 
-                fd.append(
-                    'vehicle_number',
-                    $('#vno').value.trim().toUpperCase()
-                );
+            fd.append(
+                'vehicle_number',
+                $('#vno').value.trim().toUpperCase()
+            );
 
-                fd.append('licence', files.licence);
-            }
+            fd.append('licence', files.licence);
 
             fd.append('aadhaar', files.aadhaar);
             fd.append('photo', files.photo);
@@ -339,11 +312,7 @@
                 ['Phone', '+91 ' + $('#phone').value],
                 [
                     'Vehicle',
-                    veh() + (
-                        isCycle()
-                            ? ''
-                            : ' · ' + $('#vno').value.trim().toUpperCase()
-                    )
+                    veh() + ' · ' + $('#vno').value.trim().toUpperCase()
                 ]
             ];
 
@@ -386,7 +355,6 @@
     // Register another rider
     $('#again').addEventListener('click', reset);
 
-    cycleUI();
     show(0);
 
 })();

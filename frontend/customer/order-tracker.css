@@ -1,0 +1,21 @@
+/* Order status tracker on the cart page + reorder button */
+.order-tracker { margin: 0 0 18px; display: grid; gap: 12px; }
+.tracker-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.tracker-head h2 { margin: 0; font-size: 18px; }
+.tracker-head p { margin: 2px 0 0; font-size: 13px; color: #7a6a60; }
+.track-card { background: #fff; border: 1px solid #f1e2d5; border-radius: 16px; padding: 16px 18px; box-shadow: 0 8px 22px rgba(120, 60, 10, .06); }
+.track-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.track-top small { display: block; margin-top: 3px; font-size: 12px; color: #7a6a60; }
+.track-steps { list-style: none; margin: 16px 0 2px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.track-steps::before, .track-steps::after { content: ""; position: absolute; top: 14px; left: 12.5%; height: 4px; border-radius: 4px; }
+.track-steps::before { right: 12.5%; background: #f6e3d3; }
+.track-steps::after { width: calc(75% * var(--stage) / 3); background: #f26a0f; transition: width .4s; }
+.track-steps li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 12px; font-weight: 600; color: #a08f83; }
+.track-steps li i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700; background: #fff; border: 2px solid #f6e3d3; color: #a08f83; }
+.track-steps li.done i { background: #f26a0f; border-color: #f26a0f; color: #fff; }
+.track-steps li.done, .track-steps li.now { color: #2b1d16; }
+.track-steps li.now i { border-color: #f26a0f; color: #d9570a; background: #fff1e6; box-shadow: 0 0 0 5px rgba(242, 106, 15, .16); }
+.track-card[data-status="Delivered"] .track-steps li.now i { background: #f26a0f; color: #fff; }
+.reorder-btn { margin-top: 8px; margin-right: 8px; }
+@media (max-width: 520px) { .track-steps li { font-size: 10.5px; } .track-steps li i { width: 28px; height: 28px; } .track-steps::before, .track-steps::after { top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .track-steps::after { transition: none; } }

@@ -1,0 +1,12 @@
+/* Foodie brand: ONE logo (mark + wordmark) used on every page of every panel.
+   Markup:  <a class="fd-logo" href="/"><img src="/logo-mark.svg" alt=""><span>foodie</span></a>
+   Variants: .fd-logo.lg (login pages)  .fd-logo.on-dark (white wordmark on dark / orange backgrounds) */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root { --brand: #F26A0F; --brand-d: #D9570A; --brand-soft: #FFF1E6; --brand-ink: #2B1D16; }
+.fd-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #2B1D16; font: 800 24px/1 'Manrope', 'Inter', system-ui, sans-serif; letter-spacing: -.6px; }
+.fd-logo img { width: 36px; height: 36px; display: block; border-radius: 11px; box-shadow: 0 6px 14px rgba(242, 106, 15, .28); }
+.fd-logo span::after { content: "."; color: #F26A0F; }
+.fd-logo.sm img { width: 30px; height: 30px; border-radius: 9px; } .fd-logo.sm { font-size: 20px; gap: 8px; }
+.fd-logo.lg img { width: 46px; height: 46px; border-radius: 14px; } .fd-logo.lg { font-size: 31px; gap: 12px; }
+.fd-logo.on-dark { color: #fff; } .fd-logo.on-dark span::after { color: #fff; }
+.fd-logo.on-dark img { box-shadow: 0 6px 14px rgba(0, 0, 0, .18); }

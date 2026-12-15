@@ -929,17 +929,3 @@ body.seller-shell {
 #dishPhotoEditorPreview { width: 100%; height: min(40vh, 300px); object-fit: contain; background: #fff3e8; border-radius: 10px; }
 #dishPhotoError { color: #9b251b; margin: 0; }
 .dish-photo-editor-actions { display: flex; justify-content: flex-end; gap: 8px; }
-
-/* ---- orange & white theme override (replaces dark sidebar) ---- */
-.sidebar { background: linear-gradient(180deg, #ff9a3d, #f26a1b); color: #fff; }
-.side-brand, .side-profile { border-bottom-color: rgba(255,255,255,.28); }
-.side-brand strong { color: #fff; }
-.side-brand small, .side-profile small { color: #ffe9d6; }
-.nav-label { color: #ffe2c6; }
-.nav-link { color: #fff; }
-.nav-link:hover { background: rgba(255,255,255,.18); color: #fff; }
-.nav-link.active { background: #fff; color: #d95a10; }
-.nav-link.active b { background: #f26a1b; color: #fff; }
-.side-footer, .side-footer small { color: #ffe9d6; }
-.profile-avatar { background: #fff; color: #d95a10; }
-.fd-logo { border-radius: 12px; }

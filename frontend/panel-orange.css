@@ -1,0 +1,39 @@
+/* Foodie orange + white look for the Seller and Customer dashboards (white sidebar, orange accents). */
+:root { --brand: #f26a0f; }
+body.seller-shell, body.customer-shell { background: #fff8f2; }
+
+/* ---- sidebars */
+.sidebar, .customer-sidebar { background: #fff; color: #3a2a20; border-right: 1px solid #f1e2d5; box-shadow: 4px 0 24px rgba(120, 60, 10, .05); }
+.side-brand, .customer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 10px 20px; border-bottom: 1px solid #f1e2d5; font: inherit; letter-spacing: 0; }
+.side-brand .portal-tag { color: #d9570a; background: #fff1e6; padding: 3px 10px; border-radius: 99px; font: 700 11px Inter, sans-serif; letter-spacing: .6px; text-transform: uppercase; margin: 0; }
+.customer-brand { margin-bottom: 18px; }
+.customer-brand .fd-logo { color: #2b1d16; }
+.side-profile, .customer-side-profile { background: #fff8f2; border: 1px solid #f1e2d5; border-radius: 14px; }
+.side-profile { margin: 14px 0 0; padding: 14px 10px; border-bottom: 1px solid #f1e2d5; }
+.side-profile strong, .customer-side-profile strong { color: #2b1d16; }
+.side-profile small, .customer-side-profile small { color: #8a7a6f; }
+.nav-label, .side-label { color: #b39e90; }
+.nav-link, .customer-nav button { color: #4a3a30; }
+.nav-link > span { color: #c98a5a; }
+.nav-link:hover, .customer-nav button:hover { background: #fff1e6; color: #d9570a; }
+.nav-link b { background: #fff1e6; color: #d9570a; }
+.nav-link.active, .customer-nav button.on { background: linear-gradient(100deg, #ff8b2c, #f26a0f); color: #fff; box-shadow: 0 8px 18px rgba(242, 106, 15, .28); }
+.nav-link.active > span { color: #fff; }
+.customer-nav button b { background: #fff1e6; color: #d9570a; }
+.customer-nav button.on b { background: rgba(255, 255, 255, .28); color: #fff; }
+.side-footer, .sidebar-footer { color: #a08f83; }
+.side-footer small { color: #b9a99d; }
+.customer-nav #signinSide { color: #fff; }
+
+/* seller registration: orange header strip with the shared logo */
+.foodie-header .fd-logo { color: #fff; }
+
+/* misc accents that were hard-coded red / dark */
+.customer-shell a { color: #d9570a; }
+.customer-shell .customer-nav a, .customer-shell .fd-logo { color: inherit; }
+.customer-shell .fd-logo { color: #2b1d16; }
+
+/* warm page background + white top bar for the customer panel */
+.customer-main, .customer-content { background: #fff8f2; }
+.customer-topbar { background: #fff; border-bottom: 1px solid #f1e2d5; }
+.top-icon, .top-profile { background: #fff1e6; }

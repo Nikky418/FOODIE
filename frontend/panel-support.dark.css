@@ -1,0 +1,25 @@
+/* Dark theme (orange + black) for panel-support.css: generated from that stylesheet. Loaded only by pages that load panel-support.css. */
+:root[data-theme="dark"] .sp-hero{background:linear-gradient(120deg,#281d14,#1b1714) !important;border:1px solid #433830 !important}
+:root[data-theme="dark"] .sp-btn.ghost{background:#121212 !important;color:#cfa88f !important;border-color:#443831 !important}
+:root[data-theme="dark"] .sp-btn.ghost:hover{background:#1e1814 !important}
+:root[data-theme="dark"] .sp-tabs button.on{background:#281d14 !important}
+:root[data-theme="dark"] .sp-item.on{background:#241c15 !important}
+:root[data-theme="dark"] .sp-pill.Open{background:#332713 !important;color:#f2b65a !important}
+:root[data-theme="dark"] .sp-pill.In{background:#151924 !important;color:#a3b8df !important}
+:root[data-theme="dark"] .sp-pill.Resolved{background:#1b2921 !important;color:#54e5a8 !important}
+:root[data-theme="dark"] .sp-pill.Closed{background:#212121 !important;color:#b3b3b3 !important}
+:root[data-theme="dark"] .sp-pill.pr-High{background:#2b1b14 !important;color:#f69871 !important}
+:root[data-theme="dark"] .sp-pill.pr-Urgent{background:#2a1616 !important;color:#eb9c9c !important}
+:root[data-theme="dark"] .sp-pill.pr-Low,
+:root[data-theme="dark"] .sp-pill.pr-Normal{background:#28221d !important;color:#b5ada7 !important}
+:root[data-theme="dark"] .sp-msg{background:#121212 !important}
+:root[data-theme="dark"] .sp-msg.me{background:#281d14 !important;border-color:#463a33 !important}
+:root[data-theme="dark"] .sp-compose textarea,
+:root[data-theme="dark"] .sp-form textarea,
+:root[data-theme="dark"] .sp-form input,
+:root[data-theme="dark"] .sp-form select,
+:root[data-theme="dark"] .sp-admin-bar select{border:1px solid #423933 !important;background:#121212 !important}
+:root[data-theme="dark"] .sp-form label{color:#cbc1bb !important}
+:root[data-theme="dark"] .sp-error{color:#eb9c9c !important}
+:root[data-theme="dark"] .sp-quick button{border:1px solid #443831 !important;background:#121212 !important;color:#cfa88f !important}
+:root[data-theme="dark"] .sp-quick button:hover{background:#241c15 !important}

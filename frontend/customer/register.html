@@ -3,19 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f26a1b">
+  <meta name="theme-color" content="#f26a0f">
   <title>Create account | Foodie</title>
-<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/brand.dark.css">
   <link rel="stylesheet" href="/foodie-theme.css">
-  <link rel="stylesheet" href="auth.css">
+<link rel="stylesheet" href="/foodie-theme.dark.css">
+<script src="/foodie-theme-switch.js"></script>
+<link rel="stylesheet" href="/foodie-dark.css">
 </head>
-<body class="fd-body cx-body">
-    <div class="cx"><aside class="cx-art" aria-hidden="false">
-    <a class="fd-brand" href="/"><img class="fd-logo" src="/foodie-logo.svg" alt="" width="38" height="38">foodie</a>
-    <div class="cx-food"><span>🍔</span><span>🍕</span><span>🍜</span><span>🍛</span><span>🥗</span><span>🍰</span></div>
-    <div class="cx-copy"><small>FOR HUNGRY CUSTOMERS</small><h2>Take a chill,<br><em>take a bite.</em></h2><p>Fresh food from kitchens near you, at your door in minutes.</p></div>
-  </aside>
-  <main class="cx-form">
+<body class="fd-body">
+  <div class="fd-auth-page">
+    <aside class="fd-side customer">
+      <a class="fd-logo lg on-dark" href="/"><img src="/logo-mark.svg" alt=""><span>foodie</span></a>
+      <div>
+        <span class="badge">🍽️ Customer</span>
+        <h2>Join Foodie and eat well, every day.</h2>
+        <p class="lead">Create a free account to save your details and order in seconds.</p>
+        <ul>
+          <li><i>🛵</i> Free delivery on every order</li>
+          <li><i>📍</i> Live order tracking to your door</li>
+          <li><i>⭐</i> Honest reviews from real customers</li>
+        </ul>
+      </div>
+      <div class="side-foot">© 2026 Foodie · <a href="/customer/" style="text-decoration:underline">Browse restaurants</a></div>
+      <span class="side-art" aria-hidden="true">🍕</span>
+    </aside>
+    <main class="fd-auth-main">
     <section class="fd-auth-card">
       <h1>Create your <em>account</em></h1>
       <p class="sub">Order from kitchens near you in a few taps.</p>
@@ -46,7 +61,8 @@
       </form>
       <p class="fd-auth-foot">Already have an account? <a id="signin" href="login.html">Log in</a></p>
     </section>
-  <a class="cx-back" href="/customer/">← Continue browsing</a></main></div>
+    </main>
+  </div>
   <script src="/foodie-shared.js"></script>
   <script src="/foodie-location.js"></script>
   <script src="app.js"></script>

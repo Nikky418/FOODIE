@@ -4,17 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foodie – Admin Panel</title>
-<link rel="icon" type="image/svg+xml" href="/foodie-logo.svg">
-<meta name="theme-color" content="#f26a1b">
+<meta name="theme-color" content="#f26a0f">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/brand.dark.css">
 <link rel="stylesheet" href="/foodie-theme.css">
+<link rel="stylesheet" href="/foodie-theme.dark.css">
 <link rel="stylesheet" href="style.css">
+<script src="/foodie-theme-switch.js"></script>
+<link rel="stylesheet" href="/foodie-dark.css">
 </head>
 <body>
 
 <section class="login" id="login" hidden>
+  <aside class="login-side">
+    <a class="fd-logo lg on-dark" href="/"><img src="/logo-mark.svg" alt=""><span>foodie</span></a>
+    <div>
+      <span class="badge">🔐 Admin only</span>
+      <h2>Run the whole Foodie platform from one place.</h2>
+      <p>Approve restaurants and riders, watch every order, manage customers and keep the marketplace healthy.</p>
+      <ul><li>Orders, revenue and reviews at a glance</li><li>Approve sellers and delivery partners</li><li>Support requests and announcements</li></ul>
+    </div>
+    <small>Restricted area · authorised staff only</small>
+  </aside>
+  <div class="login-main">
   <form class="login-card" id="loginForm" novalidate aria-labelledby="loginTitle">
-    <div class="login-logo"><span class="wordmark"><img class="fd-logo" src="/foodie-logo.svg" alt="">foodie</span></div>
     <h1 id="loginTitle">Admin <em>sign in</em></h1>
     <p class="login-sub">Manage orders, restaurants, riders and customers</p>
     <p class="login-msg" id="loginMsg" role="status"></p>
@@ -24,11 +39,13 @@
     <small class="err" id="loginErr" role="alert"></small>
     <button class="btn login-btn">Sign in</button>
     <p class="login-hint" id="loginHint" hidden></p>
+    <p class="back-site"><a href="/">← Back to Foodie</a></p>
   </form>
+  </div>
 </section>
 
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div><a class="wordmark" href="/" style="text-decoration:none"><img class="fd-logo" src="/foodie-logo.svg" alt="">foodie</a><small>Admin Panel</small><span class="online">● Online</span></div></div>
+  <div class="brand"><div><a class="fd-logo" href="/"><img src="/logo-mark.svg" alt=""><span>foodie</span></a><small>Admin Panel</small><span class="online">● Online</span></div></div>
   <nav class="nav" id="nav"></nav>
   <div class="side-art">🍽️</div>
 </aside>
@@ -44,6 +61,7 @@
     </div>
     <div class="top-right">
       <span id="locChip"></span>
+      <span data-fd-theme-slot></span>
       <div class="bell-wrap">
         <button class="bell" id="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel">🔔<b id="bellCount" hidden>0</b></button>
         <div class="panel" id="notifPanel" role="dialog" aria-label="Notifications" hidden></div>

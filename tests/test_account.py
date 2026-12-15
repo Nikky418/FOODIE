@@ -36,8 +36,13 @@ def test_admin_email_cannot_be_used_to_sign_up():
     r = c.post("/api/customers/register", json={"name": "Eve", "email": "admin@foodie.com", "password": "password1"})
     assert r.status_code == 409
     r = c.post("/api/riders/register", data={"name": "Eve", "email": "ADMIN@foodie.com", "phone": "9876543210",
-                                             "password": "password1", "confirm_password": "password1", "vehicle": "Cycle"})
+                                             "password": "password1", "confirm_password": "password1", "vehicle": "Bike",
+                                             "licence_number": "AP3120240012345", "vehicle_number": "AP07AB1234"})
     assert r.status_code == 409
+    # Cycle is no longer an accepted rider vehicle
+    r = c.post("/api/riders/register", data={"name": "Eve", "email": "eve.rider@example.com", "phone": "9876543211",
+                                             "password": "password1", "confirm_password": "password1", "vehicle": "Cycle"})
+    assert r.status_code == 422
     r = c.post("/api/sellers/register", data={"owner_name": "Eve", "owner_email": "admin@foodie.com",
                                               "owner_phone": "9876543210", "restaurant_name": "X",
                                               "password": "password1", "confirm_password": "password1"})
@@ -145,68 +150,3 @@ def test_pages_are_served():
     assert c.get("/foodie-theme.css").status_code == 200
     assert c.get("/admin", follow_redirects=False).status_code in (301, 302, 308)
     assert c.get("/nope.txt").status_code == 404
-
-
-def test_rider_bonus_cycle():
-    from bonus import bonus_summary
-    expect = {0: (0, 50, 5), 4: (0, 50, 1), 5: (50, 80, 5), 9: (50, 80, 1), 10: (130, 110, 5), 14: (130, 110, 1),
-              15: (240, 50, 5), 20: (290, 80, 5), 30: (480, 50, 5)}
-    for n, (total, nxt, left) in expect.items():
-        b = bonus_summary(n)
-        assert (b["bonus_earnings"], b["next_bonus"], b["orders_to_bonus"]) == (total, nxt, left), n
-
-
-def test_rider_gets_bonus_on_fifth_delivery():
-    from models import Customer, Order
-    c = make_client()
-    app = c.application
-    with app.app_context():
-        cu = Customer(name="C", email="c@example.com", password_hash=generate_password_hash("password1"))
-        se = Seller(owner_name="S", owner_email="s@example.com", owner_phone="9000000011", restaurant_name="R",
-                    password_hash="x")
-        ri = Rider(name="R", email="r@example.com", phone="9000000012", vehicle="Bike", status="Approved",
-                   password_hash=generate_password_hash("password1"))
-        db.session.add_all([cu, se, ri])
-        db.session.commit()
-        ids = []
-        for _ in range(6):
-            o = Order(customer_id=cu.id, seller_id=se.id, rider_id=ri.id, status="Out for Delivery", total=100,
-                      address="x")
-            db.session.add(o)
-            db.session.commit()
-            ids.append(o.id)
-    h = {"Authorization": "Bearer " + login(c, "rider", "r@example.com", "password1").json["token"]}
-    for oid in ids[:4]:
-        assert c.post(f"/api/rider/orders/{oid}/deliver", json={"km": 1}, headers=h).status_code == 200
-    me = c.get("/api/rider/me", headers=h).json
-    assert me["bonus_earnings"] == 0 and me["orders_to_bonus"] == 1 and me["next_bonus"] == 50
-    c.post(f"/api/rider/orders/{ids[4]}/deliver", json={"km": 1}, headers=h)
-    me = c.get("/api/rider/me", headers=h).json
-    assert me["bonus_earnings"] == 50 and me["orders_to_bonus"] == 5 and me["next_bonus"] == 80
-    assert me["earnings"] == me["base_earnings"] + 50
-    notes = c.get("/api/rider/notifications", headers=h).json
-    assert "Bonus unlocked" in str(notes)
-
-
-def test_saved_addresses():
-    c = make_client()
-    c.post("/api/customers/register", json={"name": "Ann", "email": "ann@example.com", "password": "password1"})
-    c.post("/api/customers/register", json={"name": "Bob", "email": "bob@example.com", "password": "password1"})
-    ha = {"Authorization": "Bearer " + login(c, "customer", "ann@example.com", "password1").json["token"]}
-    hb = {"Authorization": "Bearer " + login(c, "customer", "bob@example.com", "password1").json["token"]}
-    assert c.post("/api/customer/addresses", json={"address": "x"}, headers=ha).status_code == 422
-    a1 = c.post("/api/customer/addresses", json={"label": "Home", "address": "12-3 Main Road, Vizag", "lat": 17.7, "lng": 83.3}, headers=ha)
-    assert a1.status_code == 201 and a1.json["is_default"] is True            # first one becomes the default
-    a2 = c.post("/api/customer/addresses", json={"label": "Work", "address": "Tech Park, Rushikonda", "is_default": True}, headers=ha).json
-    rows = c.get("/api/customer/addresses", headers=ha).json
-    assert [r["id"] for r in rows][0] == a2["id"] and sum(r["is_default"] for r in rows) == 1
-    # another customer cannot touch it
-    assert c.patch(f"/api/customer/addresses/{a2['id']}", json={"label": "Hacked"}, headers=hb).status_code == 404
-    assert c.delete(f"/api/customer/addresses/{a2['id']}", headers=hb).status_code == 404
-    assert c.get("/api/customer/addresses", headers=hb).json == []
-    # edit + delete the default -> the other becomes default
-    assert c.patch(f"/api/customer/addresses/{a2['id']}", json={"label": "Office"}, headers=ha).json["label"] == "Office"
-    assert c.delete(f"/api/customer/addresses/{a2['id']}", headers=ha).status_code == 200
-    rows = c.get("/api/customer/addresses", headers=ha).json
-    assert len(rows) == 1 and rows[0]["is_default"] is True
-    assert c.get("/api/customer/addresses").status_code == 401

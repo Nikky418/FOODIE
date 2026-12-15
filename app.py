@@ -80,8 +80,15 @@ def create_app(config=None):
         return send_from_directory(front, "panel-support.js")
 
     # Shared pages/assets used by every panel (theme, location helper, forgot-password page ...)
-    shared_files = {"foodie-theme.css", "foodie-logo.svg", "foodie-shared.js", "foodie-location.js", "forgot-password.html",
-                    "forgot-password.js"}
+    shared_files = {"foodie-theme.css", "foodie-shared.js", "foodie-location.js", "forgot-password.html",
+                    "forgot-password.js", "brand.css", "logo-mark.svg", "favicon.svg", "panel-orange.css",
+                    "foodie-dark.css", "foodie-theme-switch.js",
+                    "foodie-theme.dark.css",
+                    "brand.dark.css",
+                    "welcome.dark.css",
+                    "panel-orange.dark.css",
+                    "panel-support.dark.css",
+                    "panel-notifications.dark.css"}
 
     @app.get("/forgot-password")
     @app.get("/forgot-password.html")
@@ -135,7 +142,8 @@ if __name__ == "__main__":
     ip = lan_ip()
     if not debug or os.environ.get("WERKZEUG_RUN_MAIN") == "true":
         print("\n  Foodie is running")
-        print(f"  Foodie welcome page          : http://localhost:{port}/")
+        print(f"  Main website (customer/seller/rider) : http://localhost:{port}/")
+        print(f"  Admin panel (separate link)          : http://localhost:{port}/admin/")
         print(f"  Share with seller/rider/customer devices on the same network:")
         print(f"     Seller   : http://{ip}:{port}/seller/seller-registration.html")
         print(f"     Rider    : http://{ip}:{port}/rider/index.html")
